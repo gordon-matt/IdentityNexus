@@ -1,15 +1,16 @@
 namespace IdentityNexus.Services;
 
-/// <summary>
-/// Provides extension methods for results.
-/// </summary>
+/// <summary>Reads messages and success from an <see cref="IResult"/>.</summary>
 public static class ResultExtensions
 {
     /// <summary>
-    /// Determines whether this instance is success status.
+    /// Returns whether <paramref name="result"/> completed without an error status.
     /// </summary>
-    /// <param name="result">The result.</param>
-    /// <returns>true when the condition is met; otherwise, false.</returns>
+    /// <param name="result">The result to test.</param>
+    /// <returns>
+    /// <see langword="true"/> when the status is <see cref="ResultStatus.Ok"/>, <see cref="ResultStatus.Created"/>,
+    /// or <see cref="ResultStatus.NoContent"/>.
+    /// </returns>
     public static bool IsSuccessStatus(this IResult result) =>
         result.Status is ResultStatus.Ok or ResultStatus.Created or ResultStatus.NoContent;
 
@@ -17,6 +18,14 @@ public static class ResultExtensions
     /// Re-shapes a failed result as <see cref="Result{TTo}"/>, keeping the status and messages.
     /// A success has no value to carry, so it throws.
     /// </summary>
+    /// <typeparam name="TTo">The value type of the returned result. No value is produced.</typeparam>
+    /// <param name="result">The failed result to copy.</param>
+    /// <returns>A failed result of <typeparamref name="TTo"/> with the same status and messages.</returns>
+    /// <exception cref="InvalidOperationException"><paramref name="result"/> is a success status.</exception>
+    /// <remarks>
+    /// <see cref="ResultStatus.Invalid"/> copies validation errors. Every other recognized failure copies
+    /// <see cref="IResult.Errors"/>. An unrecognized status becomes <see cref="ResultStatus.Error"/>.
+    /// </remarks>
     public static Result<TTo> To<TTo>(this IResult result)
     {
         if (result.IsSuccessStatus())
@@ -41,10 +50,18 @@ public static class ResultExtensions
     }
 
     /// <summary>
-    /// Gets the display messages.
+    /// Returns the messages to show for <paramref name="result"/>.
+    /// Validation messages come first, then error messages. Blank messages are skipped.
     /// </summary>
-    /// <param name="result">The result.</param>
-    /// <returns>The display messages.</returns>
+    /// <param name="result">The result whose messages are shown.</param>
+    /// <returns>
+    /// The collected messages. A success with none returns an empty list.
+    /// A failure with none returns one sentence for the status.
+    /// </returns>
+    /// <remarks>
+    /// Not found, forbidden, conflict, and invalid each have their own sentence.
+    /// Every other failure, including unauthorized, uses "Something went wrong. Please try again."
+    /// </remarks>
     public static IReadOnlyList<string> GetDisplayMessages(this IResult result)
     {
         var messages = new List<string>();

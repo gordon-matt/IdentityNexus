@@ -6,13 +6,17 @@ public sealed class IdentityChangeNotifier(
     ILogger<IdentityChangeNotifier> logger)
 {
     /// <summary>
-    /// Notifies the value.
+    /// Tells every registered observer about the change. A blank <paramref name="id"/> does nothing.
     /// </summary>
-    /// <param name="kind">The kind.</param>
-    /// <param name="id">The identifier.</param>
-    /// <param name="type">The type.</param>
-    /// <param name="cancellationToken">A token that can be used to cancel the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <param name="kind">Whether the change is a user or a role.</param>
+    /// <param name="id">The user or role id. <see langword="null"/> or whitespace skips every observer.</param>
+    /// <param name="type">Whether the record was created, updated, or deleted.</param>
+    /// <param name="cancellationToken">Token passed to each observer.</param>
+    /// <returns>A task that completes after every observer has been called.</returns>
+    /// <remarks>
+    /// An observer that throws is logged, and the remaining observers are still called.
+    /// The saved change is not undone.
+    /// </remarks>
     public async Task NotifyAsync(IdentitySubjectKind kind, string? id, IdentityChangeType type, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(id))

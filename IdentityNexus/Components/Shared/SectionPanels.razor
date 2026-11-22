@@ -16,14 +16,10 @@
 }
 
 @code {
-    /// <summary>
-    /// Gets or sets the sections.
-    /// </summary>
+    /// <summary>The host tabs, in display order. Each one stays mounted while another tab is selected.</summary>
     [Parameter, EditorRequired] public IList<EditorSection> Sections { get; set; } = [];
 
-    /// <summary>
-    /// Gets or sets the subject.
-    /// </summary>
+    /// <summary>Passed to every section as its subject. Changing the user or role creates a new section instance.</summary>
     [Parameter, EditorRequired] public IdentitySubject Subject { get; set; } = default!;
 
     /// <summary>Index of the section on show, or null when one of the editor's own tabs is open.</summary>
@@ -36,7 +32,12 @@
     protected override void OnParametersSet() =>
         parameters = new Dictionary<string, object?> { [nameof(IdentityNexusSection.Subject)] = Subject };
 
-    /// <summary>Saves every section in turn and returns the messages from those that failed.</summary>
+    /// <summary>
+    /// Saves every rendered section in order and returns the messages from those that failed.
+    /// A section that has not rendered is skipped. A thrown exception becomes "<c>{title}: could not be saved.</c>".
+    /// </summary>
+    /// <param name="id">The id of the user or role that was just saved. It is passed to each section.</param>
+    /// <returns>Messages prefixed with the section title. An empty list means every rendered section succeeded.</returns>
     public async Task<IReadOnlyList<string>> SaveAsync(string id)
     {
         var messages = new List<string>();

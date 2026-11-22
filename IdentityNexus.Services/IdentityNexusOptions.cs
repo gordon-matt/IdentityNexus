@@ -5,23 +5,22 @@ namespace IdentityNexus.Services;
 /// <summary>Where the management UI is mounted and how it pages.</summary>
 public sealed class IdentityNexusOptions
 {
-    /// <summary>
-    /// The section name constant.
-    /// </summary>
+    /// <summary>Configuration section name, <c>IdentityNexus</c>.</summary>
     public const string SectionName = "IdentityNexus";
 
-    /// <summary>
-    /// The default title constant.
-    /// </summary>
+    /// <summary>Browser tab title used when <see cref="Title"/> is left unset.</summary>
     public const string DefaultTitle = "IdentityNexus";
 
-    /// <summary>Path the UI is served from. Leading slash, no trailing slash.</summary>
+    /// <summary>
+    /// Path the UI is served from. The default is <c>/identity</c>.
+    /// Registration trims slashes and adds a leading slash. A blank path becomes <c>/identity</c>.
+    /// </summary>
     public string BasePath { get; set; } = "/identity";
 
     /// <summary>Browser tab title. The header logo and name come from the host's shell branding.</summary>
     public string Title { get; set; } = DefaultTitle;
 
-    /// <summary>Users per page. Clamped to between 1 and 100.</summary>
+    /// <summary>Default users per page. Search clamps the size it uses to between 1 and 100.</summary>
     public int PageSize { get; set; } = 25;
 
     /// <summary>

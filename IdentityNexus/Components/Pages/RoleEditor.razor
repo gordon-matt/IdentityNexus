@@ -112,23 +112,17 @@
 <ConfirmDialog @ref="confirm" />
 
 @code {
-    /// <summary>
-    /// Gets or sets the role.
-    /// </summary>
+    /// <summary>The role being edited. Ignored when <see cref="IsNew"/> is <see langword="true"/>.</summary>
     [Parameter] public RoleSummary? Role { get; set; }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance is new.
-    /// </summary>
+    /// <summary>When <see langword="true"/>, the form creates a role and the delete button is hidden.</summary>
     [Parameter] public bool IsNew { get; set; }
 
-    /// <summary>
-    /// Gets or sets the callback raised for the close event.
-    /// </summary>
+    /// <summary>Raised by Cancel and the close button. The role is left unchanged.</summary>
     [Parameter] public EventCallback OnClose { get; set; }
 
     /// <summary>
-    /// Gets or sets the callback raised for the changed event.
+    /// Raised after a successful save or delete. The argument is the role id, or <see langword="null"/> after a delete.
     /// </summary>
     [Parameter] public EventCallback<string?> OnChanged { get; set; }
 
