@@ -31,6 +31,9 @@ internal static class IdentityTenantScopes
 internal interface ITenantRule<T>
     where T : class
 {
+    /// <summary>Whether this request has a tenant, so queries and new rows are limited to it.</summary>
+    bool HasTenant(IServiceProvider services);
+
     IQueryable<T> Apply(IQueryable<T> source, IServiceProvider services);
 
     void Assign(T entity, IServiceProvider services);
@@ -72,6 +75,8 @@ internal sealed class TenantRule<T, TKey> : ITenantRule<T>
 
         return new TenantRule<T, TKey>(property, property.Compile(), write, current);
     }
+
+    public bool HasTenant(IServiceProvider services) => current(services).HasValue;
 
     public IQueryable<T> Apply(IQueryable<T> source, IServiceProvider services)
     {

@@ -1,4 +1,3 @@
-global using IdentityNexus.Infrastructure;
 global using IdentityNexus.Services;
 global using Microsoft.AspNetCore.Builder;
 global using Microsoft.AspNetCore.Components.Authorization;

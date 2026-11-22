@@ -36,8 +36,10 @@ public static class ServiceCollectionExtensions
                 });
 
             services.TryAddScoped<AuthenticationStateProvider, AnonymousAuthenticationStateProvider>();
+            services.TryAddScoped<IdentityRoleRepository<TRole>>();
+            services.TryAddScoped<IRoleRepository>(provider => provider.GetRequiredService<IdentityRoleRepository<TRole>>());
+            services.TryAddScoped<IAllowedRoleNames>(provider => provider.GetRequiredService<IdentityRoleRepository<TRole>>());
             services.TryAddScoped<IUserRepository, IdentityUserRepository<TUser>>();
-            services.TryAddScoped<IRoleRepository, IdentityRoleRepository<TRole>>();
             services.TryAddScoped<IUserService, UserService>();
             services.TryAddScoped<IRoleService, RoleService>();
             services.TryAddScoped<IdentityChangeNotifier>();

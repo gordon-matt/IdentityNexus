@@ -13,8 +13,5 @@ public class ClaimTypeCatalogTests
     }
 
     [Fact]
-    public void DisplayName_CustomType_ReturnsTheType()
-    {
-        Assert.Equal("department", ClaimTypeCatalog.DisplayName("department"));
-    }
+    public void DisplayName_CustomType_ReturnsTheType() => Assert.Equal("department", ClaimTypeCatalog.DisplayName("department"));
 }

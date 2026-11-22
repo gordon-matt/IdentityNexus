@@ -24,7 +24,7 @@ public class TenantScopeTests
 
         host.TenantId = 2;
         var readers = await host.Roles.SaveAsync(new SaveRoleRequest(null, "Readers", []));
-        var grace = await host.Users.CreateAsync(new CreateUserRequest("grace", "grace@example.com", "password", null, ["Readers", "Editors"]));
+        var grace = await host.Users.CreateAsync(new CreateUserRequest("grace", "grace@example.com", "password", null, ["Readers"]));
 
         Assert.Equal(1, (await host.FindUserAsync(ada.Value.Id)).TenantId);
         Assert.Equal(2, (await host.FindUserAsync(grace.Value.Id)).TenantId);
@@ -70,6 +70,27 @@ public class TenantScopeTests
         Assert.Equal(2, everyone.Value.TotalCount);
         Assert.Equal(2, allRoles.Value.Count);
         Assert.Equal(ResultStatus.Ok, (await host.Users.GetAsync(grace.Value.Id)).Status);
+    }
+
+    [Fact]
+    public async Task Create_RejectsARoleFromAnotherTenant()
+    {
+        await using var host = await TenantTestHost.CreateAsync();
+
+        host.TenantId = 1;
+        await host.Roles.SaveAsync(new SaveRoleRequest(null, "Editors", []));
+
+        host.TenantId = 2;
+        await host.Roles.SaveAsync(new SaveRoleRequest(null, "Readers", []));
+        var created = await host.Users.CreateAsync(new CreateUserRequest("grace", "grace@example.com", "password", null, ["Readers", "Editors"]));
+
+        Assert.Equal(ResultStatus.NotFound, created.Status);
+        var users = await host.Users.SearchAsync(new UserListQuery());
+        Assert.Equal(0, users.Value.TotalCount);
+
+        host.TenantId = 1;
+        var editors = await host.Users.SearchAsync(new UserListQuery { Role = "Editors" });
+        Assert.Equal(0, editors.Value.TotalCount);
     }
 
     [Fact]

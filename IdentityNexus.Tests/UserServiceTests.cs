@@ -20,6 +20,18 @@ public class UserServiceTests
     }
 
     [Fact]
+    public async Task Create_WithARole_AssignsItWithoutATenant()
+    {
+        using var host = await IdentityTestHost.CreateAsync();
+        await host.Roles.SaveAsync(new SaveRoleRequest(null, "Editors", []));
+
+        var created = await host.Users.CreateAsync(new CreateUserRequest("ada", "ada@example.com", "password", null, ["Editors"]));
+
+        Assert.Equal(ResultStatus.Created, created.Status);
+        Assert.Equal("Editors", Assert.Single(created.Value.Roles));
+    }
+
+    [Fact]
     public async Task Create_DuplicateEmail_Conflicts()
     {
         using var host = await IdentityTestHost.CreateAsync();

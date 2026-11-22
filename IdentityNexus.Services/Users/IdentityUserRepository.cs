@@ -1,3 +1,4 @@
+using IdentityNexus.Services.Roles;
 using IdentityNexus.Services.Tenancy;
 using Microsoft.Extensions.Options;
 
@@ -6,7 +7,8 @@ namespace IdentityNexus.Services.Users;
 internal sealed class IdentityUserRepository<TUser>(
     UserManager<TUser> userManager,
     IServiceProvider services,
-    IEnumerable<ITenantRule<TUser>> tenants,
+    IEnumerable<ITenantRule<TUser>> tenantRules,
+    IAllowedRoleNames allowedRoleNames,
     IOptions<IdentityNexusOptions> options) : IUserRepository
     where TUser : IdentityUser, new()
 {
@@ -69,7 +71,7 @@ internal sealed class IdentityUserRepository<TUser>(
         var summaries = new List<UserSummary>(pageItems.Count);
         foreach (var user in pageItems)
         {
-            var roles = await userManager.GetRolesAsync(user);
+            var roles = await RoleNamesAsync(user, cancellationToken);
             summaries.Add(ToSummary(user, roles));
         }
 
@@ -84,6 +86,13 @@ internal sealed class IdentityUserRepository<TUser>(
 
     public async Task<(string? Id, IdentityResult Result)> CreateAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
     {
+        var requestedRoles = NormalizeRoles(request.Roles);
+        var knownRoles = await RequireKnownRolesAsync(requestedRoles, cancellationToken);
+        if (!knownRoles.Succeeded)
+        {
+            return (null, knownRoles);
+        }
+
         var user = new TUser
         {
             UserName = request.UserName.Trim(),
@@ -106,10 +115,9 @@ internal sealed class IdentityUserRepository<TUser>(
             }
         }
 
-        var roles = NormalizeRoles(request.Roles);
-        if (roles.Count > 0)
+        if (requestedRoles.Count > 0)
         {
-            var assigned = await userManager.AddToRolesAsync(user, roles);
+            var assigned = await userManager.AddToRolesAsync(user, requestedRoles);
             if (!assigned.Succeeded)
             {
                 return (user.Id, assigned);
@@ -181,7 +189,7 @@ internal sealed class IdentityUserRepository<TUser>(
             }
         }
 
-        var roles = await SetRolesAsync(user, request.Roles);
+        var roles = await SetRolesAsync(user, request.Roles, cancellationToken);
         return !roles.Succeeded ? roles : await SetClaimsAsync(user, request.Claims);
     }
 
@@ -233,10 +241,16 @@ internal sealed class IdentityUserRepository<TUser>(
         return user is null ? Missing() : await userManager.DeleteAsync(user);
     }
 
-    private async Task<IdentityResult> SetRolesAsync(TUser user, IReadOnlyList<string> roles)
+    private async Task<IdentityResult> SetRolesAsync(TUser user, IReadOnlyList<string> roles, CancellationToken cancellationToken)
     {
         var desired = NormalizeRoles(roles);
-        var current = await userManager.GetRolesAsync(user);
+        var knownRoles = await RequireKnownRolesAsync(desired, cancellationToken);
+        if (!knownRoles.Succeeded)
+        {
+            return knownRoles;
+        }
+
+        var current = await RoleNamesAsync(user, cancellationToken);
 
         var desiredSet = desired.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var currentSet = current.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -295,7 +309,7 @@ internal sealed class IdentityUserRepository<TUser>(
 
     private async Task<UserDetail> ToDetailAsync(TUser user)
     {
-        var roles = await userManager.GetRolesAsync(user);
+        var roles = await RoleNamesAsync(user, CancellationToken.None);
         var claims = await userManager.GetClaimsAsync(user);
         var logins = await userManager.GetLoginsAsync(user);
 
@@ -327,6 +341,31 @@ internal sealed class IdentityUserRepository<TUser>(
         user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow,
         roles.OrderBy(role => role, StringComparer.OrdinalIgnoreCase).ToArray());
 
+    private async Task<IList<string>> RoleNamesAsync(TUser user, CancellationToken cancellationToken)
+    {
+        var names = await userManager.GetRolesAsync(user);
+        var allowed = await allowedRoleNames.AllowedNamesAsync(cancellationToken);
+        return allowed is null ? names : names.Where(allowed.Contains).ToList();
+    }
+
+    /// <summary>Succeeds when no tenant is limiting roles, or every name is one of that tenant's roles.</summary>
+    private async Task<IdentityResult> RequireKnownRolesAsync(IReadOnlyList<string> names, CancellationToken cancellationToken)
+    {
+        if (names.Count == 0)
+        {
+            return IdentityResult.Success;
+        }
+
+        var allowed = await allowedRoleNames.AllowedNamesAsync(cancellationToken);
+        return allowed is null || names.All(allowed.Contains)
+            ? IdentityResult.Success
+            : IdentityResult.Failed(new IdentityError
+            {
+                Code = "RoleNotFound",
+                Description = "One or more roles do not exist.",
+            });
+    }
+
     private static List<string> NormalizeRoles(IReadOnlyList<string> roles) =>
         roles
             .Where(role => !string.IsNullOrWhiteSpace(role))
@@ -350,13 +389,13 @@ internal sealed class IdentityUserRepository<TUser>(
     }
 
     private IQueryable<TUser> ScopedUsers() =>
-        tenants.Aggregate(userManager.Users, (query, rule) => rule.Apply(query, services));
+        tenantRules.Aggregate(userManager.Users, (query, rule) => rule.Apply(query, services));
 
-    private bool InTenant(TUser user) => tenants.All(rule => rule.Matches(user, services));
+    private bool InTenant(TUser user) => tenantRules.All(rule => rule.Matches(user, services));
 
     private void Stamp(TUser user)
     {
-        foreach (var rule in tenants)
+        foreach (var rule in tenantRules)
         {
             rule.Assign(user, services);
         }

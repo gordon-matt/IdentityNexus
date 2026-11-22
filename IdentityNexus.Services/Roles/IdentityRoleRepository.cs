@@ -4,11 +4,20 @@ using Microsoft.Extensions.Options;
 
 namespace IdentityNexus.Services.Roles;
 
+/// <summary>
+/// Role names that may be assigned on this request.
+/// Null means no tenant rule is limiting the request, and Identity assigns roles itself.
+/// </summary>
+internal interface IAllowedRoleNames
+{
+    Task<IReadOnlySet<string>?> AllowedNamesAsync(CancellationToken cancellationToken = default);
+}
+
 internal sealed class IdentityRoleRepository<TRole>(
     RoleManager<TRole> roleManager,
     IServiceProvider services,
-    IEnumerable<ITenantRule<TRole>> tenants,
-    IOptions<IdentityNexusOptions> options) : IRoleRepository
+    IEnumerable<ITenantRule<TRole>> tenantRules,
+    IOptions<IdentityNexusOptions> options) : IRoleRepository, IAllowedRoleNames
     where TRole : IdentityRole, new()
 {
     public Task<int> CountAsync(CancellationToken cancellationToken = default)
@@ -85,12 +94,25 @@ internal sealed class IdentityRoleRepository<TRole>(
         return role is null ? Missing() : await roleManager.DeleteAsync(role);
     }
 
+    /// <inheritdoc />
+    public async Task<IReadOnlySet<string>?> AllowedNamesAsync(CancellationToken cancellationToken = default)
+    {
+        if (!tenantRules.Any(rule => rule.HasTenant(services)))
+        {
+            return null;
+        }
+
+        EnsureQueryable();
+        var names = await ScopedRoles().Select(role => role.Name!).ToListAsync(cancellationToken);
+        return names.ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
     private IQueryable<TRole> ScopedRoles() =>
-        tenants.Aggregate(roleManager.Roles, (query, rule) => rule.Apply(query, services));
+        tenantRules.Aggregate(roleManager.Roles, (query, rule) => rule.Apply(query, services));
 
     private void Stamp(TRole role)
     {
-        foreach (var rule in tenants)
+        foreach (var rule in tenantRules)
         {
             rule.Assign(role, services);
         }
@@ -99,7 +121,7 @@ internal sealed class IdentityRoleRepository<TRole>(
     private async Task<TRole?> FindInTenantAsync(string id)
     {
         var role = await roleManager.FindByIdAsync(id);
-        return role is null || !tenants.All(rule => rule.Matches(role, services)) ? null : role;
+        return role is null || !tenantRules.All(rule => rule.Matches(role, services)) ? null : role;
     }
 
     private async Task<RoleSummary> ToSummaryAsync(TRole role)
