@@ -37,7 +37,7 @@ public static class ServiceCollectionExtensions
                     options.HomePath = NormalizeHomePath(options.HomePath);
                 });
 
-            services.AddLanguagePackLocalizer();
+            services.AddLocalize(isLibrary: true);
             services.TryAddScoped<AuthenticationStateProvider, AnonymousAuthenticationStateProvider>();
             services.TryAddScoped<IdentityRoleRepository<TRole>>();
             services.TryAddScoped<IRoleRepository>(provider => provider.GetRequiredService<IdentityRoleRepository<TRole>>());
