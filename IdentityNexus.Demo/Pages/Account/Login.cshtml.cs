@@ -1,9 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityNexus.Demo.Pages.Account;
 
-public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn) : PageModel
+public sealed class LoginModel(
+    UserManager<ApplicationUser> users,
+    SignInManager<ApplicationUser> signIn,
+    IStringLocalizer T) : PageModel
 {
     [BindProperty]
     public string Email { get; set; } = DemoData.AdminEmail;
@@ -25,7 +29,7 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
         var user = await users.FindByEmailAsync(Email);
         if (user is null)
         {
-            Error = "Those credentials were not accepted.";
+            Error = T[DemoLanguagePack.Rejected];
             return Page();
         }
 
@@ -37,7 +41,7 @@ public sealed class LoginModel(UserManager<ApplicationUser> users, SignInManager
 
     private PageResult Reject()
     {
-        Error = "Those credentials were not accepted.";
+        Error = T[DemoLanguagePack.Rejected];
         return Page();
     }
 

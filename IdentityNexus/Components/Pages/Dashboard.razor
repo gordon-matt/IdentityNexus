@@ -1,13 +1,13 @@
 @page "/"
 @inject IUserService Users
 
-<PageTitle>Overview</PageTitle>
+<PageTitle>@T[IdentityNexusStrings.Nav.Overview]</PageTitle>
 
 <div class="nx-page">
     <header class="nx-page-header">
         <div>
-            <h1>Overview</h1>
-            <p class="nf-muted">Accounts and roles in this application's Identity store.</p>
+            <h1>@T[IdentityNexusStrings.Nav.Overview]</h1>
+            <p class="nf-muted">@T[IdentityNexusStrings.Overview.Intro]</p>
         </div>
     </header>
 
@@ -17,26 +17,26 @@
     }
     else if (overview is null)
     {
-        <p class="nf-muted">Loading…</p>
+        <p class="nf-muted">@T[IdentityNexusStrings.Overview.Loading]</p>
     }
     else
     {
         <div class="nx-stats">
             <a class="nx-stat nx-stat-users" href="users">
                 <span class="nx-stat-value">@overview.Users</span>
-                <span class="nx-stat-label">Users</span>
+                <span class="nx-stat-label">@T[IdentityNexusStrings.Nav.Users]</span>
             </a>
             <a class="nx-stat nx-stat-roles" href="roles">
                 <span class="nx-stat-value">@overview.Roles</span>
-                <span class="nx-stat-label">Roles</span>
+                <span class="nx-stat-label">@T[IdentityNexusStrings.Nav.Roles]</span>
             </a>
             <a class="nx-stat nx-stat-locked" href="users?locked=1">
                 <span class="nx-stat-value">@overview.LockedOut</span>
-                <span class="nx-stat-label">Locked out</span>
+                <span class="nx-stat-label">@T[IdentityNexusStrings.Overview.LockedOut]</span>
             </a>
             <a class="nx-stat nx-stat-mail" href="users?unconfirmed=1">
                 <span class="nx-stat-value">@overview.UnconfirmedEmail</span>
-                <span class="nx-stat-label">Email unconfirmed</span>
+                <span class="nx-stat-label">@T[IdentityNexusStrings.Overview.EmailUnconfirmed]</span>
             </a>
         </div>
     }
@@ -56,7 +56,7 @@
         }
         else
         {
-            error = result.GetDisplayMessages().FirstOrDefault();
+            error = result.GetDisplayMessages(T).FirstOrDefault();
         }
     }
 }

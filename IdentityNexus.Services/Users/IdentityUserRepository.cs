@@ -1,5 +1,6 @@
 using IdentityNexus.Services.Roles;
 using IdentityNexus.Services.Tenancy;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace IdentityNexus.Services.Users;
@@ -9,7 +10,8 @@ internal sealed class IdentityUserRepository<TUser>(
     IServiceProvider services,
     IEnumerable<ITenantRule<TUser>> tenantRules,
     IAllowedRoleNames allowedRoleNames,
-    IOptions<IdentityNexusOptions> options) : IUserRepository
+    IOptions<IdentityNexusOptions> options,
+    IStringLocalizer T) : IUserRepository
     where TUser : IdentityUser, new()
 {
     public async Task<(int Users, int LockedOut, int UnconfirmedEmail)> CountAsync(CancellationToken cancellationToken = default)
@@ -362,7 +364,7 @@ internal sealed class IdentityUserRepository<TUser>(
             : IdentityResult.Failed(new IdentityError
             {
                 Code = "RoleNotFound",
-                Description = "One or more roles do not exist.",
+                Description = T[IdentityNexusStrings.Errors.RolesMissing],
             });
     }
 
@@ -416,9 +418,9 @@ internal sealed class IdentityUserRepository<TUser>(
         }
     }
 
-    private static IdentityResult Missing() => IdentityResult.Failed(new IdentityError
+    private IdentityResult Missing() => IdentityResult.Failed(new IdentityError
     {
         Code = "UserNotFound",
-        Description = "That user no longer exists.",
+        Description = T[IdentityNexusStrings.Errors.UserNotFound],
     });
 }

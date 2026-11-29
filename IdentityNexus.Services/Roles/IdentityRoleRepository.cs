@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using IdentityNexus.Services.Tenancy;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace IdentityNexus.Services.Roles;
@@ -17,7 +18,8 @@ internal sealed class IdentityRoleRepository<TRole>(
     RoleManager<TRole> roleManager,
     IServiceProvider services,
     IEnumerable<ITenantRule<TRole>> tenantRules,
-    IOptions<IdentityNexusOptions> options) : IRoleRepository, IAllowedRoleNames
+    IOptions<IdentityNexusOptions> options,
+    IStringLocalizer T) : IRoleRepository, IAllowedRoleNames
     where TRole : IdentityRole, new()
 {
     public Task<int> CountAsync(CancellationToken cancellationToken = default)
@@ -182,9 +184,9 @@ internal sealed class IdentityRoleRepository<TRole>(
         }
     }
 
-    private static IdentityResult Missing() => IdentityResult.Failed(new IdentityError
+    private IdentityResult Missing() => IdentityResult.Failed(new IdentityError
     {
         Code = "RoleNotFound",
-        Description = "That role no longer exists.",
+        Description = T[IdentityNexusStrings.Errors.RoleNotFound],
     });
 }

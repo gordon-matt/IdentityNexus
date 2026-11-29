@@ -1,17 +1,17 @@
 @page "/roles"
 @inject IRoleService RoleService
 
-<PageTitle>Roles</PageTitle>
+<PageTitle>@T[IdentityNexusStrings.Nav.Roles]</PageTitle>
 
 <div class="nx-page">
     <header class="nx-page-header">
         <div>
-            <h1>Roles</h1>
-            <p class="nf-muted">@items.Count @(items.Count == 1 ? "role" : "roles")</p>
+            <h1>@T[IdentityNexusStrings.Nav.Roles]</h1>
+            <p class="nf-muted">@T[items.Count == 1 ? IdentityNexusStrings.Roles.RoleCount : IdentityNexusStrings.Roles.RolesCount, items.Count]</p>
         </div>
         <button type="button" class="nf-button nf-button-primary" @onclick="NewRole">
             <Icon Name="plus" />
-            New role
+            @T[IdentityNexusStrings.Roles.New]
         </button>
     </header>
 
@@ -30,16 +30,16 @@
             @if (items.Count == 0)
             {
                 <div class="nx-empty">
-                    <h2>No roles yet</h2>
-                    <p class="nf-muted">Create one, then assign it from a user's Access tab.</p>
+                    <h2>@T[IdentityNexusStrings.Roles.NoneTitle]</h2>
+                    <p class="nf-muted">@T[IdentityNexusStrings.Roles.NoneBody]</p>
                 </div>
             }
             else
             {
                 <div class="nx-list" role="table">
                     <div class="nx-list-head nx-roles-grid" role="row">
-                        <span>Role</span>
-                        <span>Claims</span>
+                        <span>@T[IdentityNexusStrings.Roles.ColumnRole]</span>
+                        <span>@T[IdentityNexusStrings.Roles.ColumnClaims]</span>
                     </div>
                     <div class="nx-scroll">
                         @foreach (var role in items)
@@ -81,7 +81,7 @@
         var result = await RoleService.ListAsync();
         if (!result.IsSuccessStatus())
         {
-            banner = [.. result.GetDisplayMessages()];
+            banner = [.. result.GetDisplayMessages(T)];
             return;
         }
 

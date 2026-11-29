@@ -24,6 +24,8 @@ public static class ServiceCollectionExtensions
         /// A home path that starts with <c>~/</c> loses the tilde. Any other home path that is not an absolute URL
         /// is given a leading slash, and a blank home path is stored as <see langword="null"/>.
         /// A second call does not replace services that are already registered.
+        /// <c>AddLanguagePackLocalizer</c> supplies the invariant pack when the host has no localizer.
+        /// <c>AddLocalize</c> replaces that with the catalog, and a missing key still falls back to the pack.
         /// </remarks>
         public IServiceCollection AddIdentityNexusServices(Action<IdentityNexusOptions>? configure = null)
         {
@@ -35,6 +37,7 @@ public static class ServiceCollectionExtensions
                     options.HomePath = NormalizeHomePath(options.HomePath);
                 });
 
+            services.AddLanguagePackLocalizer();
             services.TryAddScoped<AuthenticationStateProvider, AnonymousAuthenticationStateProvider>();
             services.TryAddScoped<IdentityRoleRepository<TRole>>();
             services.TryAddScoped<IRoleRepository>(provider => provider.GetRequiredService<IdentityRoleRepository<TRole>>());

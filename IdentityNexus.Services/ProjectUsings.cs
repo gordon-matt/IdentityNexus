@@ -1,5 +1,7 @@
 global using Ardalis.Result;
+global using IdentityNexus.Services.Localization;
 global using IdentityNexus.Services.Models;
+global using Localize;
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.DependencyInjection;

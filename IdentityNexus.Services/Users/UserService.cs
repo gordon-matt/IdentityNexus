@@ -2,6 +2,7 @@ using System.Security.Claims;
 using IdentityNexus.Services.Extensibility;
 using IdentityNexus.Services.Roles;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace IdentityNexus.Services.Users;
@@ -13,13 +14,14 @@ public sealed class UserService(
     AuthenticationStateProvider authentication,
     IUserRepository users,
     IRoleRepository roles,
-    IdentityChangeNotifier changes) : IUserService
+    IdentityChangeNotifier changes,
+    IStringLocalizer T) : IUserService
 {
     private const int MaxPageSize = 100;
 
     /// <inheritdoc />
     public Task<Result<IdentityOverview>> GetOverviewAsync(CancellationToken cancellationToken = default) =>
-        RunAsync("load the overview", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotLoadOverview, async () =>
         {
             var counts = await users.CountAsync(cancellationToken);
             int roleCount = await roles.CountAsync(cancellationToken);
@@ -28,7 +30,7 @@ public sealed class UserService(
 
     /// <inheritdoc />
     public Task<Result<UserPage>> SearchAsync(UserListQuery query, CancellationToken cancellationToken = default) =>
-        RunAsync("search users", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotSearchUsers, async () =>
         {
             int pageSize = Math.Clamp(query.PageSize <= 0 ? options.Value.PageSize : query.PageSize, 1, MaxPageSize);
             int page = Math.Max(1, query.Page);
@@ -39,31 +41,31 @@ public sealed class UserService(
 
     /// <inheritdoc />
     public Task<Result<UserDetail>> GetAsync(string id, CancellationToken cancellationToken = default) =>
-        RunAsync("load the user", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotLoadUser, async () =>
         {
             var user = await users.FindAsync(id, cancellationToken);
             return user is null
-                ? Result<UserDetail>.NotFound("That user no longer exists.")
+                ? Result<UserDetail>.NotFound(T[IdentityNexusStrings.Errors.UserNotFound])
                 : Result<UserDetail>.Success(user);
         });
 
     /// <inheritdoc />
     public Task<Result<UserDetail>> CreateAsync(CreateUserRequest request, CancellationToken cancellationToken = default) =>
-        RunAsync("create the user", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotCreateUser, async () =>
         {
             if (string.IsNullOrWhiteSpace(request.UserName))
             {
-                return Result<UserDetail>.Invalid(Required("UserName", "A user name is required."));
+                return Result<UserDetail>.Invalid(Required("UserName", T[IdentityNexusStrings.Errors.UserNameRequired]));
             }
 
             if (string.IsNullOrWhiteSpace(request.Email))
             {
-                return Result<UserDetail>.Invalid(Required("Email", "An email address is required."));
+                return Result<UserDetail>.Invalid(Required("Email", T[IdentityNexusStrings.Errors.EmailRequired]));
             }
 
             if (string.IsNullOrWhiteSpace(request.Password))
             {
-                return Result<UserDetail>.Invalid(Required("Password", "A password is required."));
+                return Result<UserDetail>.Invalid(Required("Password", T[IdentityNexusStrings.Errors.PasswordRequired]));
             }
 
             var (id, identity) = await users.CreateAsync(request, cancellationToken);
@@ -76,28 +78,28 @@ public sealed class UserService(
                     : Result<UserDetail>.Invalid(new ValidationError
                     {
                         Identifier = "Roles",
-                        ErrorMessage = "The user was created, but a follow-up change failed. " + FirstMessage(failed),
+                        ErrorMessage = T[IdentityNexusStrings.Errors.UserCreatedFollowUpFailed, FirstMessage(failed)],
                     });
             }
 
             var created = await users.FindAsync(id!, cancellationToken);
             return created is null
-                ? Result<UserDetail>.Error("The user was created but could not be loaded.")
+                ? Result<UserDetail>.Error(T[IdentityNexusStrings.Errors.UserCreatedNotLoaded])
                 : Result<UserDetail>.Created(created);
         });
 
     /// <inheritdoc />
     public Task<Result<UserDetail>> UpdateAsync(UpdateUserRequest request, CancellationToken cancellationToken = default) =>
-        RunAsync("update the user", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotUpdateUser, async () =>
         {
             if (string.IsNullOrWhiteSpace(request.Id))
             {
-                return Result<UserDetail>.NotFound("That user no longer exists.");
+                return Result<UserDetail>.NotFound(T[IdentityNexusStrings.Errors.UserNotFound]);
             }
 
             if (string.IsNullOrWhiteSpace(request.UserName) || string.IsNullOrWhiteSpace(request.Email))
             {
-                return Result<UserDetail>.Invalid(Required("UserName", "A user name and email address are required."));
+                return Result<UserDetail>.Invalid(Required("UserName", T[IdentityNexusStrings.Errors.UserNameAndEmailRequired]));
             }
 
             string? currentId = await CurrentUserIdAsync();
@@ -105,7 +107,7 @@ public sealed class UserService(
                 && request.LockoutEnd is { } end
                 && end > DateTimeOffset.UtcNow)
             {
-                return Result<UserDetail>.Conflict("You cannot lock the account you are signed in with.");
+                return Result<UserDetail>.Conflict(T[IdentityNexusStrings.Errors.CannotLockSelf]);
             }
 
             var identity = await users.UpdateAsync(request, cancellationToken);
@@ -122,17 +124,17 @@ public sealed class UserService(
 
             var updated = await users.FindAsync(request.Id, cancellationToken);
             return updated is null
-                ? Result<UserDetail>.NotFound("That user no longer exists.")
+                ? Result<UserDetail>.NotFound(T[IdentityNexusStrings.Errors.UserNotFound])
                 : Result<UserDetail>.Success(updated);
         });
 
     /// <inheritdoc />
     public Task<Result> SetPasswordAsync(SetPasswordRequest request, CancellationToken cancellationToken = default) =>
-        RunAsync("set the password", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotSetPassword, async () =>
         {
             if (string.IsNullOrWhiteSpace(request.Password))
             {
-                return Result.Invalid(Required("Password", "A password is required."));
+                return Result.Invalid(Required("Password", T[IdentityNexusStrings.Errors.PasswordRequired]));
             }
 
             var identity = await users.SetPasswordAsync(request.Id, request.Password, cancellationToken);
@@ -141,7 +143,7 @@ public sealed class UserService(
 
     /// <inheritdoc />
     public Task<Result> RemoveLoginAsync(RemoveLoginRequest request, CancellationToken cancellationToken = default) =>
-        RunAsync("remove the external login", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotRemoveLogin, async () =>
         {
             var identity = await users.RemoveLoginAsync(request.Id, request.LoginProvider, request.ProviderKey, cancellationToken);
             return await UpdatedAsync(request.Id, identity, cancellationToken);
@@ -149,7 +151,7 @@ public sealed class UserService(
 
     /// <inheritdoc />
     public Task<Result> ResetAuthenticatorAsync(string id, CancellationToken cancellationToken = default) =>
-        RunAsync("reset the authenticator", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotResetAuthenticator, async () =>
         {
             var identity = await users.ResetAuthenticatorAsync(id, cancellationToken);
             return await UpdatedAsync(id, identity, cancellationToken);
@@ -157,12 +159,12 @@ public sealed class UserService(
 
     /// <inheritdoc />
     public Task<Result> DeleteAsync(string id, CancellationToken cancellationToken = default) =>
-        RunAsync("delete the user", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotDeleteUser, async () =>
         {
             string? currentId = await CurrentUserIdAsync();
             if (string.Equals(currentId, id, StringComparison.Ordinal))
             {
-                return Result.Conflict("You cannot delete the account you are signed in with.");
+                return Result.Conflict(T[IdentityNexusStrings.Errors.CannotDeleteSelf]);
             }
 
             var identity = await users.DeleteAsync(id, cancellationToken);
@@ -173,7 +175,7 @@ public sealed class UserService(
             }
 
             return IsMissing(identity)
-                ? Result.NotFound("That user no longer exists.")
+                ? Result.NotFound(T[IdentityNexusStrings.Errors.UserNotFound])
                 : IdentityResultMapper.ToResult(identity);
         });
 
@@ -197,12 +199,12 @@ public sealed class UserService(
     private static bool IsMissing(IdentityResult identity) =>
         identity.Errors.Any(error => error.Code == "UserNotFound");
 
-    private static Result<UserDetail> NotFoundOr(IdentityResult identity) =>
+    private Result<UserDetail> NotFoundOr(IdentityResult identity) =>
         IsMissing(identity)
-            ? Result<UserDetail>.NotFound("That user no longer exists.")
+            ? Result<UserDetail>.NotFound(T[IdentityNexusStrings.Errors.UserNotFound])
             : IdentityResultMapper.ToResult<UserDetail>(identity);
 
-    private async Task<Result<T>> RunAsync<T>(string action, Func<Task<Result<T>>> work)
+    private async Task<Result<TResult>> RunAsync<TResult>(string key, Func<Task<Result<TResult>>> work)
     {
         try
         {
@@ -210,12 +212,12 @@ public sealed class UserService(
         }
         catch (Exception exception)
         {
-            logger.LogError(exception, "Could not {Action}.", action);
-            return Result<T>.Error($"Could not {action}.");
+            logger.LogError(exception, "IdentityNexus operation {Operation} failed.", key);
+            return Result<TResult>.Error(T[key]);
         }
     }
 
-    private async Task<Result> RunAsync(string action, Func<Task<Result>> work)
+    private async Task<Result> RunAsync(string key, Func<Task<Result>> work)
     {
         try
         {
@@ -223,8 +225,8 @@ public sealed class UserService(
         }
         catch (Exception exception)
         {
-            logger.LogError(exception, "Could not {Action}.", action);
-            return Result.Error($"Could not {action}.");
+            logger.LogError(exception, "IdentityNexus operation {Operation} failed.", key);
+            return Result.Error(T[key]);
         }
     }
 
@@ -234,6 +236,6 @@ public sealed class UserService(
         ErrorMessage = message,
     };
 
-    private static string FirstMessage(IResult result) =>
-        result.GetDisplayMessages().FirstOrDefault() ?? "Check the user and try again.";
+    private string FirstMessage(IResult result) =>
+        result.GetDisplayMessages().FirstOrDefault() ?? T[IdentityNexusStrings.Errors.CheckUser];
 }

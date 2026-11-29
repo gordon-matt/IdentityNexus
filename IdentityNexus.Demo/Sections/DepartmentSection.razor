@@ -2,23 +2,26 @@
 @using Ardalis.Result
 @using IdentityNexus.Extensibility
 @using IdentityNexus.Services.Extensibility
-@using Microsoft.AspNetCore.Components.Forms
+@using IdentityNexus.Services.Localization
+@using Microsoft.Extensions.Localization
 @inherits IdentityNexusSection
 @inject UserManager<ApplicationUser> Users
 @inject RoleManager<ApplicationRole> Roles
 
 @* An example of a host setting kept per user and per role. It is stored as a claim, but a section can store anything. *@
+@inject IStringLocalizer T
+
 <label class="nx-field">
-    <span>Department</span>
+    <span>@T[DemoLanguagePack.Department]</span>
     <select class="nf-input" @bind="department">
-        <option value="">None</option>
+        <option value="">@T[DemoLanguagePack.None]</option>
         @foreach (string option in Departments)
         {
             <option value="@option">@option</option>
         }
     </select>
 </label>
-<p class="nf-muted nf-small">Saved with the rest of the @(Subject.Kind == IdentitySubjectKind.User ? "user" : "role").</p>
+<p class="nf-muted nf-small">@T[Subject.Kind == IdentitySubjectKind.User ? DemoLanguagePack.SavedWithUser : DemoLanguagePack.SavedWithRole]</p>
 
 @code {
     public const string ClaimType = "department";
@@ -54,7 +57,7 @@
             var user = await Users.FindByIdAsync(id);
             if (user is null)
             {
-                return Result.NotFound("That user no longer exists.");
+                return Result.NotFound(T[IdentityNexusStrings.Errors.UserNotFound]);
             }
 
             foreach (var claim in (await Users.GetClaimsAsync(user)).Where(claim => claim.Type == ClaimType))
@@ -73,7 +76,7 @@
         var role = await Roles.FindByIdAsync(id);
         if (role is null)
         {
-            return Result.NotFound("That role no longer exists.");
+            return Result.NotFound(T[IdentityNexusStrings.Errors.RoleNotFound]);
         }
 
         foreach (var claim in (await Roles.GetClaimsAsync(role)).Where(claim => claim.Type == ClaimType))

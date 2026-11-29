@@ -1,10 +1,15 @@
 using Heroicsoft.NetForge.Components.Navigation;
+using IdentityNexus.Services.Localization;
+using Localize;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityNexus;
 
 /// <summary>Puts the management pages on the host menu. The host places them with <c>AddIdentityNexus()</c>.</summary>
 public sealed class IdentityNexusMenuContributor(IOptions<IdentityNexusOptions> options) : INetForgeMenuContributor
 {
+    private readonly IStringLocalizer T = new LanguagePackLocalizer([]);
+
     /// <summary>The contributor name passed to <c>AddContributor</c>. The value is <c>IdentityNexus</c>.</summary>
     public string Name => "IdentityNexus";
 
@@ -26,26 +31,28 @@ public sealed class IdentityNexusMenuContributor(IOptions<IdentityNexusOptions> 
     public void Contribute(INetForgeMenuGroupBuilder group, Action<NetForgeMenuItemOptions>? configure)
     {
         string root = options.Value.BasePath.TrimEnd('/');
+        // The shared menu is built once, so these titles stay the invariant English.
+        // The pages themselves follow the request culture.
         group.AddSubmenu(
-            "Identity",
+            T[IdentityNexusStrings.Nav.Identity],
             children =>
             {
                 children.AddCustom(item =>
                 {
-                    item.Title = "Overview";
+                    item.Title = T[IdentityNexusStrings.Nav.Overview];
                     item.Icon = "layout";
                     item.Url = root;
                     item.MatchAll = true;
                 });
                 children.AddCustom(item =>
                 {
-                    item.Title = "Users";
+                    item.Title = T[IdentityNexusStrings.Nav.Users];
                     item.Icon = "users";
                     item.Url = root + "/users";
                 });
                 children.AddCustom(item =>
                 {
-                    item.Title = "Roles";
+                    item.Title = T[IdentityNexusStrings.Nav.Roles];
                     item.Icon = "shield";
                     item.Url = root + "/roles";
                 });

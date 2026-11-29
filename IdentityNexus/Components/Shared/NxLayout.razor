@@ -10,7 +10,7 @@
           LogoUrl="@LogoUrl"
           LogoDarkUrl="@LogoDarkUrl"
           MarkUrl="@MarkUrl"
-          Sections="@Sections"
+          Sections="@NavSections"
           ShowSearch="false"
           ShowThemePicker="true"
           ShowUserMenu="false"
@@ -25,14 +25,14 @@
         }
         @if (!string.IsNullOrWhiteSpace(Options.Value.HomePath))
         {
-            <a class="nf-icon-button" href="@Options.Value.HomePath" title="Back to the site" data-enhance-nav="false">
+            <a class="nf-icon-button" href="@Options.Value.HomePath" title="@T[IdentityNexusStrings.Shell.BackToSite]" data-enhance-nav="false">
                 <Icon Name="arrow-left" />
             </a>
         }
         @if (!string.IsNullOrWhiteSpace(Options.Value.LogoutPath))
         {
             <form method="post" action="@Options.Value.LogoutPath" data-enhance="false">
-                <button type="submit" class="nf-icon-button" title="Sign out">
+                <button type="submit" class="nf-icon-button" title="@T[IdentityNexusStrings.Shell.SignOut]">
                     <Icon Name="logout" />
                 </button>
             </form>
@@ -44,15 +44,15 @@
 </AppShell>
 
 @code {
-    private static readonly IReadOnlyList<ForgeNavSection> Sections =
+    private IReadOnlyList<ForgeNavSection> NavSections =>
     [
         new()
         {
             Items =
             [
-                new ForgeNavItem { Title = "Overview", Href = "./", Icon = "layout", MatchAll = true },
-                new ForgeNavItem { Title = "Users", Href = "users", Icon = "users" },
-                new ForgeNavItem { Title = "Roles", Href = "roles", Icon = "shield" },
+                new ForgeNavItem { Title = T[IdentityNexusStrings.Nav.Overview], Href = "./", Icon = "layout", MatchAll = true },
+                new ForgeNavItem { Title = T[IdentityNexusStrings.Nav.Users], Href = "users", Icon = "users" },
+                new ForgeNavItem { Title = T[IdentityNexusStrings.Nav.Roles], Href = "roles", Icon = "shield" },
             ],
         },
     ];

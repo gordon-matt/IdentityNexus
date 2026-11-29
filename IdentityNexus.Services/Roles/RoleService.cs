@@ -1,4 +1,5 @@
 using IdentityNexus.Services.Extensibility;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityNexus.Services.Roles;
 
@@ -6,33 +7,34 @@ namespace IdentityNexus.Services.Roles;
 public sealed class RoleService(
     ILogger<RoleService> logger,
     IRoleRepository roles,
-    IdentityChangeNotifier changes) : IRoleService
+    IdentityChangeNotifier changes,
+    IStringLocalizer T) : IRoleService
 {
     /// <inheritdoc />
     public Task<Result<IReadOnlyList<RoleSummary>>> ListAsync(CancellationToken cancellationToken = default) =>
-        RunAsync("list roles", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotListRoles, async () =>
             Result<IReadOnlyList<RoleSummary>>.Success(await roles.ListAsync(cancellationToken)));
 
     /// <inheritdoc />
     public Task<Result<RoleSummary>> GetAsync(string id, CancellationToken cancellationToken = default) =>
-        RunAsync("load the role", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotLoadRole, async () =>
         {
             var role = await roles.FindAsync(id, cancellationToken);
             return role is null
-                ? Result<RoleSummary>.NotFound("That role no longer exists.")
+                ? Result<RoleSummary>.NotFound(T[IdentityNexusStrings.Errors.RoleNotFound])
                 : Result<RoleSummary>.Success(role);
         });
 
     /// <inheritdoc />
     public Task<Result<RoleSummary>> SaveAsync(SaveRoleRequest request, CancellationToken cancellationToken = default) =>
-        RunAsync("save the role", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotSaveRole, async () =>
         {
             if (string.IsNullOrWhiteSpace(request.Name))
             {
                 return Result<RoleSummary>.Invalid(new ValidationError
                 {
                     Identifier = "Name",
-                    ErrorMessage = "A role name is required.",
+                    ErrorMessage = T[IdentityNexusStrings.Errors.RoleNameRequired],
                 });
             }
 
@@ -41,7 +43,7 @@ public sealed class RoleService(
                 return Result<RoleSummary>.Invalid(new ValidationError
                 {
                     Identifier = "Name",
-                    ErrorMessage = "Role names are limited to 256 characters.",
+                    ErrorMessage = T[IdentityNexusStrings.Errors.RoleNameTooLong],
                 });
             }
 
@@ -69,13 +71,13 @@ public sealed class RoleService(
             if (!identity.Succeeded)
             {
                 return IsMissing(identity)
-                    ? Result<RoleSummary>.NotFound("That role no longer exists.")
+                    ? Result<RoleSummary>.NotFound(T[IdentityNexusStrings.Errors.RoleNotFound])
                     : IdentityResultMapper.ToResult<RoleSummary>(identity);
             }
 
             var saved = await roles.FindAsync(id!, cancellationToken);
             return saved is null
-                ? Result<RoleSummary>.Error("The role was saved but could not be loaded.")
+                ? Result<RoleSummary>.Error(T[IdentityNexusStrings.Errors.RoleSavedNotLoaded])
                 : string.IsNullOrWhiteSpace(request.Id)
                     ? Result<RoleSummary>.Created(saved)
                     : Result<RoleSummary>.Success(saved);
@@ -83,7 +85,7 @@ public sealed class RoleService(
 
     /// <inheritdoc />
     public Task<Result> DeleteAsync(string id, CancellationToken cancellationToken = default) =>
-        RunAsync("delete the role", async () =>
+        RunAsync(IdentityNexusStrings.Errors.CouldNotDeleteRole, async () =>
         {
             var identity = await roles.DeleteAsync(id, cancellationToken);
             if (identity.Succeeded)
@@ -93,14 +95,14 @@ public sealed class RoleService(
             }
 
             return IsMissing(identity)
-                ? Result.NotFound("That role no longer exists.")
+                ? Result.NotFound(T[IdentityNexusStrings.Errors.RoleNotFound])
                 : IdentityResultMapper.ToResult(identity);
         });
 
     private static bool IsMissing(IdentityResult identity) =>
         identity.Errors.Any(error => error.Code == "RoleNotFound");
 
-    private async Task<Result<T>> RunAsync<T>(string action, Func<Task<Result<T>>> work)
+    private async Task<Result<TResult>> RunAsync<TResult>(string key, Func<Task<Result<TResult>>> work)
     {
         try
         {
@@ -108,12 +110,12 @@ public sealed class RoleService(
         }
         catch (Exception exception)
         {
-            logger.LogError(exception, "Could not {Action}.", action);
-            return Result<T>.Error($"Could not {action}.");
+            logger.LogError(exception, "IdentityNexus operation {Operation} failed.", key);
+            return Result<TResult>.Error(T[key]);
         }
     }
 
-    private async Task<Result> RunAsync(string action, Func<Task<Result>> work)
+    private async Task<Result> RunAsync(string key, Func<Task<Result>> work)
     {
         try
         {
@@ -121,8 +123,8 @@ public sealed class RoleService(
         }
         catch (Exception exception)
         {
-            logger.LogError(exception, "Could not {Action}.", action);
-            return Result.Error($"Could not {action}.");
+            logger.LogError(exception, "IdentityNexus operation {Operation} failed.", key);
+            return Result.Error(T[key]);
         }
     }
 }

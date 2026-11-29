@@ -3,7 +3,7 @@
 @inject IOptions<ForgeUiOptions> UiOptions
 
 <!DOCTYPE html>
-<html lang="en" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey" data-nf-theme-area="@ResolvedArea">
+<html lang="@DocumentLanguage" data-theme="@InitialTheme" data-nf-storage-key="@StorageKey" data-nf-theme-area="@ResolvedArea">
 
 <head>
     <meta charset="utf-8" />
@@ -29,7 +29,7 @@
 <body>
     <Routes @rendermode="IdentityNexusRenderMode.Interactive" />
 
-    <div id="nx-boot" class="nx-boot">
+    <div id="nx-boot" class="nx-boot" data-load-error="@T[IdentityNexusStrings.Shell.CouldNotLoad]">
         <div class="nx-boot-panel">
             @if (ForgeBrand.Logo(Shell.Value) is { } logo)
             {
@@ -43,12 +43,12 @@
             {
                 <img class="nx-boot-logo" src="@EmbeddedAssets.Url("Logo.png")" alt="" width="323" height="72" />
             }
-            <div class="nf-spinner" role="status" aria-label="Loading"></div>
+            <div class="nf-spinner" role="status" aria-label="@T[IdentityNexusStrings.Shell.Loading]"></div>
         </div>
     </div>
 
     <script src="_framework/blazor.web.js"
-            onerror="document.getElementById('nx-boot').innerHTML='<p>The management UI could not be loaded. Check that the host serves static web assets.</p>'"></script>
+            onerror="var boot=document.getElementById('nx-boot');var note=document.createElement('p');note.textContent=boot.dataset.loadError;boot.replaceChildren(note)"></script>
     <script src="/_content/Heroicsoft.NetForge.Components/js/nf.js"></script>
     <script src="@EmbeddedAssets.Url("identitynexus.js")"></script>
 </body>
@@ -73,6 +73,9 @@
         string.Equals(ThemeStorage.ValueFor(ResolvedArea, Ui.Areas, Ui.DefaultColorScheme ?? "light"), "dark", StringComparison.OrdinalIgnoreCase)
             ? "dark"
             : "light";
+
+    private string DocumentLanguage =>
+        string.IsNullOrEmpty(CultureInfo.CurrentUICulture.Name) ? "en" : CultureInfo.CurrentUICulture.Name;
 
     private string DefaultScheme =>
         Ui.DefaultColorScheme?.Trim().ToLowerInvariant() switch

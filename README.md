@@ -52,6 +52,11 @@ app.MapIdentityNexus().RequireAuthorization();
 `ApplicationUser` must derive from `IdentityUser`, and `ApplicationRole` from `IdentityRole`, with a
 public parameterless constructor. Browse to `/identity`.
 
+The pages ship in English. IdentityNexus calls `AddLanguagePackLocalizer`, which is skipped when the host
+already has a localizer. A host that calls `AddLocalize` picks up `LanguagePackInvariant` and can override
+any key, or add a pack for another culture that uses `IdentityNexusStrings`. The shared menu is built once,
+so its titles stay the invariant English. The pages follow the request culture.
+
 `Title` is the browser tab title. The header logo and name come from the host's `ForgeShellOptions` (`LogoUrl`, `LogoDarkUrl`, `MarkUrl`, `Brand`), the same branding as the rest of the site. With none set, the built-in logo is shown.
 
 `HomePath` adds a top-bar link back to the host site. `LogoutPath` adds the sign-out button. Set either, both, or neither. A relative home path is rooted so the UI's `<base href>` does not keep the link inside `/identity`.

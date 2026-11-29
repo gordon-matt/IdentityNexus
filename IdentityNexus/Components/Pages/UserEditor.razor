@@ -8,24 +8,24 @@
 <aside class="nx-details">
     <header class="nx-details-header">
         <div>
-            <h2>@(IsNew ? "New user" : (userName.Length == 0 ? "User" : userName))</h2>
+            <h2>@(IsNew ? T[IdentityNexusStrings.User.New] : (userName.Length == 0 ? T[IdentityNexusStrings.User.Untitled] : userName))</h2>
             @if (!IsNew && User is not null)
             {
                 <p class="nf-muted nf-small">@User.Id</p>
             }
         </div>
-        <button type="button" class="nf-icon-button" aria-label="Close" @onclick="OnClose">
+        <button type="button" class="nf-icon-button" aria-label="@T[IdentityNexusStrings.Common.Close]" @onclick="OnClose">
             <Icon Name="x" />
         </button>
     </header>
 
     <div class="nx-tabs" role="tablist">
-        <button type="button" class="nx-tab @(tab == 0 ? "is-active" : null)" @onclick="() => tab = 0">Profile</button>
-        <button type="button" class="nx-tab @(tab == 1 ? "is-active" : null)" @onclick="() => tab = 1">Access</button>
+        <button type="button" class="nx-tab @(tab == 0 ? "is-active" : null)" @onclick="() => tab = 0">@T[IdentityNexusStrings.User.Profile]</button>
+        <button type="button" class="nx-tab @(tab == 1 ? "is-active" : null)" @onclick="() => tab = 1">@T[IdentityNexusStrings.User.Access]</button>
         @if (!IsNew)
         {
-            <button type="button" class="nx-tab @(tab == 2 ? "is-active" : null)" @onclick="() => tab = 2">Claims</button>
-            <button type="button" class="nx-tab @(tab == 3 ? "is-active" : null)" @onclick="() => tab = 3">Security</button>
+            <button type="button" class="nx-tab @(tab == 2 ? "is-active" : null)" @onclick="() => tab = 2">@T[IdentityNexusStrings.Common.Claims]</button>
+            <button type="button" class="nx-tab @(tab == 3 ? "is-active" : null)" @onclick="() => tab = 3">@T[IdentityNexusStrings.User.Security]</button>
         }
         @for (int index = 0; index < Sections.Count; index++)
         {
@@ -48,36 +48,36 @@
     {
         <div class="nx-form">
             <label class="nx-field">
-                <span>User name</span>
+                <span>@T[IdentityNexusStrings.User.UserName]</span>
                 <input class="nf-input" @bind="userName" autocomplete="off" />
             </label>
             <label class="nx-field">
-                <span>Email</span>
+                <span>@T[IdentityNexusStrings.User.Email]</span>
                 <input class="nf-input" type="email" @bind="email" autocomplete="off" />
             </label>
             <label class="nx-check">
                 <input type="checkbox" @bind="emailConfirmed" disabled="@IsNew" />
-                Email confirmed
+                @T[IdentityNexusStrings.User.EmailConfirmed]
             </label>
             <label class="nx-field">
-                <span>Phone</span>
+                <span>@T[IdentityNexusStrings.User.Phone]</span>
                 <input class="nf-input" @bind="phone" autocomplete="off" />
             </label>
             @if (!IsNew)
             {
                 <label class="nx-check">
                     <input type="checkbox" @bind="phoneConfirmed" />
-                    Phone confirmed
+                    @T[IdentityNexusStrings.User.PhoneConfirmed]
                 </label>
             }
             @if (IsNew)
             {
                 <label class="nx-field">
-                    <span>Password</span>
+                    <span>@T[IdentityNexusStrings.User.Password]</span>
                     <input class="nf-input" type="password" @bind="password" autocomplete="new-password" />
                 </label>
                 <label class="nx-field">
-                    <span>Confirm password</span>
+                    <span>@T[IdentityNexusStrings.User.ConfirmPassword]</span>
                     <input class="nf-input" type="password" @bind="confirmPassword" autocomplete="new-password" />
                 </label>
             }
@@ -88,7 +88,7 @@
         <div class="nx-form">
             @if (Roles.Count == 0)
             {
-                <p class="nf-muted">No roles yet. Create one from the Roles page, then come back.</p>
+                <p class="nf-muted">@T[IdentityNexusStrings.User.NoRoles]</p>
             }
             else
             {
@@ -103,36 +103,36 @@
 
             @if (!IsNew && IsSelf)
             {
-                <p class="nf-muted nf-small">You cannot lock the account you are signed in with.</p>
+                <p class="nf-muted nf-small">@T[IdentityNexusStrings.Errors.CannotLockSelf]</p>
             }
             else if (!IsNew && identityKnown)
             {
                 <label class="nx-check">
                     <input type="checkbox" @bind="lockoutEnabled" />
-                    Lockout enabled
+                    @T[IdentityNexusStrings.User.LockoutEnabled]
                 </label>
                 <label class="nx-check">
                     <input type="checkbox" @bind="lockedOut" />
-                    Locked out now
+                    @T[IdentityNexusStrings.User.LockedOutNow]
                 </label>
                 @if (lockedOut)
                 {
                     <label class="nx-field">
-                        <span>Until (UTC)</span>
+                        <span>@T[IdentityNexusStrings.User.UntilUtc]</span>
                         <input class="nf-input" type="datetime-local" @bind="lockoutUntil" />
                     </label>
-                    <p class="nf-muted nf-small">Leave the time blank to keep the account locked.</p>
+                    <p class="nf-muted nf-small">@T[IdentityNexusStrings.User.LockoutBlank]</p>
                 }
             }
             @if (!IsNew)
             {
                 <label class="nx-check">
                     <input type="checkbox" @bind="twoFactor" />
-                    Two-factor authentication
+                    @T[IdentityNexusStrings.User.TwoFactor]
                 </label>
                 @if (User is not null && User.AccessFailedCount > 0)
                 {
-                    <p class="nf-muted nf-small">@User.AccessFailedCount failed sign-in @(User.AccessFailedCount == 1 ? "attempt" : "attempts"). Clearing the lockout resets the count.</p>
+                    <p class="nf-muted nf-small">@T[User.AccessFailedCount == 1 ? IdentityNexusStrings.User.FailedAttempt : IdentityNexusStrings.User.FailedAttempts, User.AccessFailedCount]</p>
                 }
             }
         </div>
@@ -142,7 +142,7 @@
         <div class="nx-form">
             @if (claims.Count == 0)
             {
-                <p class="nf-muted">No claims on this account.</p>
+                <p class="nf-muted">@T[IdentityNexusStrings.User.NoClaims]</p>
             }
             else
             {
@@ -154,7 +154,7 @@
                                 <strong>@ClaimTypeCatalog.DisplayName(claim.Type)</strong>
                                 <span class="nf-muted nf-small">@claim.Value</span>
                             </span>
-                            <button type="button" class="nf-icon-button" aria-label="Remove claim" @onclick="() => claims.Remove(claim)">
+                            <button type="button" class="nf-icon-button" aria-label="@T[IdentityNexusStrings.Common.RemoveClaim]" @onclick="() => claims.Remove(claim)">
                                 <Icon Name="x" />
                             </button>
                         </li>
@@ -163,47 +163,47 @@
             }
 
             <label class="nx-field">
-                <span>Type</span>
+                <span>@T[IdentityNexusStrings.Common.Type]</span>
                 <select class="nf-input" @bind="claimTypeChoice">
-                    <option value="">Choose a type</option>
+                    <option value="">@T[IdentityNexusStrings.Common.ChooseType]</option>
                     @foreach (var option in ClaimTypeCatalog.All)
                     {
                         <option value="@option.Type">@option.Name</option>
                     }
-                    <option value="custom">Custom</option>
+                    <option value="custom">@T[IdentityNexusStrings.Common.Custom]</option>
                 </select>
             </label>
             @if (claimTypeChoice == "custom")
             {
                 <label class="nx-field">
-                    <span>Custom type</span>
+                    <span>@T[IdentityNexusStrings.Common.CustomType]</span>
                     <input class="nf-input" @bind="customClaimType" />
                 </label>
             }
             <label class="nx-field">
-                <span>Value</span>
+                <span>@T[IdentityNexusStrings.Common.Value]</span>
                 <input class="nf-input" @bind="claimValue" />
             </label>
-            <button type="button" class="nf-button" @onclick="AddClaim">Add claim</button>
+            <button type="button" class="nf-button" @onclick="AddClaim">@T[IdentityNexusStrings.Common.AddClaim]</button>
         </div>
     }
     else if (tab == 3 && !IsNew)
     {
         <div class="nx-form">
             <label class="nx-field">
-                <span>New password</span>
+                <span>@T[IdentityNexusStrings.User.NewPassword]</span>
                 <input class="nf-input" type="password" @bind="password" autocomplete="new-password" />
             </label>
             <label class="nx-field">
-                <span>Confirm password</span>
+                <span>@T[IdentityNexusStrings.User.ConfirmPassword]</span>
                 <input class="nf-input" type="password" @bind="confirmPassword" autocomplete="new-password" />
             </label>
-            <button type="button" class="nf-button" disabled="@busy" @onclick="SetPasswordAsync">Set password</button>
+            <button type="button" class="nf-button" disabled="@busy" @onclick="SetPasswordAsync">@T[IdentityNexusStrings.User.SetPassword]</button>
 
-            <h3>External logins</h3>
+            <h3>@T[IdentityNexusStrings.User.ExternalLogins]</h3>
             @if (logins.Count == 0)
             {
-                <p class="nf-muted">None linked.</p>
+                <p class="nf-muted">@T[IdentityNexusStrings.User.NoLogins]</p>
             }
             else
             {
@@ -215,7 +215,7 @@
                                 <strong>@(login.ProviderDisplayName ?? login.LoginProvider)</strong>
                                 <span class="nf-muted nf-small">@login.ProviderKey</span>
                             </span>
-                            <button type="button" class="nf-icon-button" aria-label="Remove login" @onclick="() => RemoveLoginAsync(login)">
+                            <button type="button" class="nf-icon-button" aria-label="@T[IdentityNexusStrings.User.RemoveLogin]" @onclick="() => RemoveLoginAsync(login)">
                                 <Icon Name="x" />
                             </button>
                         </li>
@@ -223,8 +223,8 @@
                 </ul>
             }
 
-            <button type="button" class="nf-button" disabled="@busy" @onclick="ResetAuthenticatorAsync">Reset authenticator</button>
-            <button type="button" class="nf-button nf-button-danger" disabled="@busy" @onclick="DeleteAsync">Delete user</button>
+            <button type="button" class="nf-button" disabled="@busy" @onclick="ResetAuthenticatorAsync">@T[IdentityNexusStrings.User.ResetAuthenticator]</button>
+            <button type="button" class="nf-button nf-button-danger" disabled="@busy" @onclick="DeleteAsync">@T[IdentityNexusStrings.User.Delete]</button>
         </div>
     }
 
@@ -237,11 +237,11 @@
     }
 
     <footer class="nx-details-footer">
-        <button type="button" class="nf-button" @onclick="OnClose">Cancel</button>
+        <button type="button" class="nf-button" @onclick="OnClose">@T[IdentityNexusStrings.Common.Cancel]</button>
         @if (tab != 3)
         {
             <button type="button" class="nf-button nf-button-primary" disabled="@busy" @onclick="SaveAsync">
-                @(IsNew ? "Create" : "Save")
+                @T[IsNew ? IdentityNexusStrings.Common.Create : IdentityNexusStrings.Common.Save]
             </button>
         }
     </footer>
@@ -383,14 +383,14 @@
         string value = claimValue.Trim();
         if (type.Length == 0 || value.Length == 0)
         {
-            messages = ["Enter a claim type and a value."];
+            messages = [T[IdentityNexusStrings.User.ClaimRequired]];
             calm = false;
             return;
         }
 
         if (claims.Any(claim => claim.Type == type && claim.Value == value))
         {
-            messages = ["That claim is already on the account."];
+            messages = [T[IdentityNexusStrings.User.ClaimDuplicate]];
             calm = false;
             return;
         }
@@ -404,7 +404,7 @@
     {
         if (IsNew && password != confirmPassword)
         {
-            messages = ["The passwords do not match."];
+            messages = [T[IdentityNexusStrings.User.PasswordMismatch]];
             calm = false;
             return;
         }
@@ -419,7 +419,7 @@
             busy = false;
             if (!created.IsSuccessStatus())
             {
-                messages = [.. created.GetDisplayMessages()];
+                messages = [.. created.GetDisplayMessages(T)];
                 calm = false;
                 return;
             }
@@ -451,7 +451,7 @@
         if (!updated.IsSuccessStatus())
         {
             busy = false;
-            messages = [.. updated.GetDisplayMessages()];
+            messages = [.. updated.GetDisplayMessages(T)];
             calm = false;
             return;
         }
@@ -482,7 +482,7 @@
     {
         if (password != confirmPassword)
         {
-            messages = ["The passwords do not match."];
+            messages = [T[IdentityNexusStrings.User.PasswordMismatch]];
             calm = false;
             return;
         }
@@ -490,7 +490,7 @@
         busy = true;
         var result = await Users.SetPasswordAsync(new SetPasswordRequest(User!.Id, password));
         busy = false;
-        messages = result.IsSuccessStatus() ? ["Password updated."] : [.. result.GetDisplayMessages()];
+        messages = result.IsSuccessStatus() ? [T[IdentityNexusStrings.User.PasswordUpdated]] : [.. result.GetDisplayMessages(T)];
         calm = result.IsSuccessStatus();
         if (result.IsSuccessStatus())
         {
@@ -501,7 +501,7 @@
 
     private async Task RemoveLoginAsync(UserLogin login)
     {
-        if (!await confirm.ShowAsync("Remove login", $"Remove the {login.LoginProvider} login from this account?", "Remove", isDestructive: true))
+        if (!await confirm.ShowAsync(T[IdentityNexusStrings.User.RemoveLoginTitle], T[IdentityNexusStrings.User.RemoveLoginBody, login.LoginProvider], T[IdentityNexusStrings.User.Remove], isDestructive: true))
         {
             return;
         }
@@ -511,7 +511,7 @@
         busy = false;
         if (!result.IsSuccessStatus())
         {
-            messages = [.. result.GetDisplayMessages()];
+            messages = [.. result.GetDisplayMessages(T)];
             calm = false;
             return;
         }
@@ -522,7 +522,7 @@
 
     private async Task ResetAuthenticatorAsync()
     {
-        if (!await confirm.ShowAsync("Reset authenticator", "This turns off two-factor authentication and clears the authenticator key.", "Reset", isDestructive: true))
+        if (!await confirm.ShowAsync(T[IdentityNexusStrings.User.ResetAuthenticatorTitle], T[IdentityNexusStrings.User.ResetAuthenticatorBody], T[IdentityNexusStrings.User.Reset], isDestructive: true))
         {
             return;
         }
@@ -532,20 +532,20 @@
         busy = false;
         if (!result.IsSuccessStatus())
         {
-            messages = [.. result.GetDisplayMessages()];
+            messages = [.. result.GetDisplayMessages(T)];
             calm = false;
             return;
         }
 
         twoFactor = false;
         calm = true;
-        messages = ["Authenticator reset."];
+        messages = [T[IdentityNexusStrings.User.AuthenticatorReset]];
         await OnChanged.InvokeAsync(User.Id);
     }
 
     private async Task DeleteAsync()
     {
-        if (!await confirm.ShowAsync("Delete user", $"Delete {userName}? This cannot be undone.", "Delete", isDestructive: true))
+        if (!await confirm.ShowAsync(T[IdentityNexusStrings.User.DeleteTitle], T[IdentityNexusStrings.User.DeleteBody, userName], T[IdentityNexusStrings.Common.Delete], isDestructive: true))
         {
             return;
         }
@@ -555,7 +555,7 @@
         busy = false;
         if (!result.IsSuccessStatus())
         {
-            messages = [.. result.GetDisplayMessages()];
+            messages = [.. result.GetDisplayMessages(T)];
             calm = false;
             return;
         }

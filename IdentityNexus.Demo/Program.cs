@@ -56,8 +56,8 @@ builder.Services.AddRazorPages();
 builder.Services.AddIdentityNexus<ApplicationUser, ApplicationRole>(options =>
 {
     options.LogoutPath = "/account/logout";
-    options.AddUserSection<DepartmentSection>("Department", DepartmentSection.ClaimType);
-    options.AddRoleSection<DepartmentSection>("Department", DepartmentSection.ClaimType);
+    options.AddUserSection<DepartmentSection>(DemoLanguagePack.Text[DemoLanguagePack.Department], DepartmentSection.ClaimType);
+    options.AddRoleSection<DepartmentSection>(DemoLanguagePack.Text[DemoLanguagePack.Department], DepartmentSection.ClaimType);
 });
 
 var app = builder.Build();

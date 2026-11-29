@@ -34,7 +34,7 @@
 
     /// <summary>
     /// Saves every rendered section in order and returns the messages from those that failed.
-    /// A section that has not rendered is skipped. A thrown exception becomes "<c>{title}: could not be saved.</c>".
+    /// A section that has not rendered is skipped. A thrown exception becomes the section-save sentence, with the section title in <c>{0}</c>.
     /// </summary>
     /// <param name="id">The id of the user or role that was just saved. It is passed to each section.</param>
     /// <returns>Messages prefixed with the section title. An empty list means every rendered section succeeded.</returns>
@@ -59,7 +59,7 @@
             catch (Exception exception)
             {
                 Logger.LogError(exception, "The {Section} section could not save {Kind} {Id}.", Sections[index].Title, Subject.Kind, id);
-                messages.Add($"{Sections[index].Title}: could not be saved.");
+                messages.Add(T[IdentityNexusStrings.Errors.SectionSaveFailed, Sections[index].Title]);
             }
         }
 

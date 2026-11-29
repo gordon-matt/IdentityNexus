@@ -5,24 +5,24 @@
 @inject NavigationManager Navigation
 @inject IOptions<IdentityNexusOptions> Options
 
-<PageTitle>Users</PageTitle>
+<PageTitle>@T[IdentityNexusStrings.Nav.Users]</PageTitle>
 
 <div class="nx-page">
     <header class="nx-page-header">
         <div>
-            <h1>Users</h1>
-            <p class="nf-muted">@total.ToString("N0") @(total == 1 ? "account" : "accounts")</p>
+            <h1>@T[IdentityNexusStrings.Nav.Users]</h1>
+            <p class="nf-muted">@T[total == 1 ? IdentityNexusStrings.Users.AccountCount : IdentityNexusStrings.Users.AccountsCount, total.ToString("N0")]</p>
         </div>
         <button type="button" class="nf-button nf-button-primary" @onclick="() => OpenAsync(null)">
             <Icon Name="plus" />
-            New user
+            @T[IdentityNexusStrings.Users.New]
         </button>
     </header>
 
     <div class="nx-toolbar">
-        <SearchField @bind-Value="search" @bind-Value:after="QueueSearch" Placeholder="Search name, email or phone" />
+        <SearchField @bind-Value="search" @bind-Value:after="QueueSearch" Placeholder="@T[IdentityNexusStrings.Users.Search]" />
         <select class="nf-select" @bind="role" @bind:after="ReloadFirstPage">
-            <option value="">All roles</option>
+            <option value="">@T[IdentityNexusStrings.Users.AllRoles]</option>
             @foreach (var item in roleOptions)
             {
                 <option value="@item.Name">@item.Name</option>
@@ -30,11 +30,11 @@
         </select>
         <label class="nx-check">
             <input type="checkbox" @bind="lockedOnly" @bind:after="ReloadFirstPage" />
-            Locked out
+            @T[IdentityNexusStrings.Users.LockedOut]
         </label>
         <label class="nx-check">
             <input type="checkbox" @bind="unconfirmedOnly" @bind:after="ReloadFirstPage" />
-            Unconfirmed
+            @T[IdentityNexusStrings.Users.Unconfirmed]
         </label>
     </div>
 
@@ -53,17 +53,17 @@
             @if (items.Count == 0 && !loading)
             {
                 <div class="nx-empty">
-                    <h2>No users match</h2>
-                    <p class="nf-muted">Try a different search, or create the first account.</p>
+                    <h2>@T[IdentityNexusStrings.Users.NoneTitle]</h2>
+                    <p class="nf-muted">@T[IdentityNexusStrings.Users.NoneBody]</p>
                 </div>
             }
             else
             {
                 <div class="nx-list" role="table">
                     <div class="nx-list-head nx-users-grid" role="row">
-                        <span>User</span>
-                        <span>Roles</span>
-                        <span>Status</span>
+                        <span>@T[IdentityNexusStrings.Users.ColumnUser]</span>
+                        <span>@T[IdentityNexusStrings.Users.ColumnRoles]</span>
+                        <span>@T[IdentityNexusStrings.Users.ColumnStatus]</span>
                     </div>
                     <div class="nx-scroll">
                         @foreach (var user in items)
@@ -83,26 +83,26 @@
                                 <span class="nx-cell">
                                     @if (user.LockedOut)
                                     {
-                                        <span class="nf-badge nf-badge-warning">Locked</span>
+                                        <span class="nf-badge nf-badge-warning">@T[IdentityNexusStrings.Users.Locked]</span>
                                     }
                                     else if (!user.EmailConfirmed)
                                     {
-                                        <span class="nf-badge nf-badge-info">Unconfirmed</span>
+                                        <span class="nf-badge nf-badge-info">@T[IdentityNexusStrings.Users.Unconfirmed]</span>
                                     }
                                     else
                                     {
-                                        <span class="nf-badge nf-badge-success">Active</span>
+                                        <span class="nf-badge nf-badge-success">@T[IdentityNexusStrings.Users.Active]</span>
                                     }
                                 </span>
                             </div>
                         }
                     </div>
                     <div class="nx-list-foot">
-                        <button type="button" class="nf-icon-button" disabled="@(page <= 1)" aria-label="Previous page" @onclick="PreviousPage">
+                        <button type="button" class="nf-icon-button" disabled="@(page <= 1)" aria-label="@T[IdentityNexusStrings.Common.PreviousPage]" @onclick="PreviousPage">
                             <Icon Name="chevron-left" />
                         </button>
-                        <span>Page @(page) of @pageCount</span>
-                        <button type="button" class="nf-icon-button" disabled="@(page >= pageCount)" aria-label="Next page" @onclick="NextPage">
+                        <span>@T[IdentityNexusStrings.Common.Page, page, pageCount]</span>
+                        <button type="button" class="nf-icon-button" disabled="@(page >= pageCount)" aria-label="@T[IdentityNexusStrings.Common.NextPage]" @onclick="NextPage">
                             <Icon Name="chevron-right" />
                         </button>
                     </div>
@@ -199,7 +199,7 @@
         loading = false;
         if (!result.IsSuccessStatus())
         {
-            banner = [.. result.GetDisplayMessages()];
+            banner = [.. result.GetDisplayMessages(T)];
             return;
         }
 
@@ -225,7 +225,7 @@
         var result = await UserService.GetAsync(id);
         if (!result.IsSuccessStatus())
         {
-            banner = [.. result.GetDisplayMessages()];
+            banner = [.. result.GetDisplayMessages(T)];
             return;
         }
 

@@ -6,9 +6,9 @@
 <aside class="nx-details">
     <header class="nx-details-header">
         <div>
-            <h2>@(IsNew ? "New role" : name)</h2>
+            <h2>@(IsNew ? T[IdentityNexusStrings.Role.New] : name)</h2>
         </div>
-        <button type="button" class="nf-icon-button" aria-label="Close" @onclick="OnClose">
+        <button type="button" class="nf-icon-button" aria-label="@T[IdentityNexusStrings.Common.Close]" @onclick="OnClose">
             <Icon Name="x" />
         </button>
     </header>
@@ -16,7 +16,7 @@
     @if (Sections.Count > 0)
     {
         <div class="nx-tabs" role="tablist">
-            <button type="button" class="nx-tab @(tab == 0 ? "is-active" : null)" @onclick="() => tab = 0">Details</button>
+            <button type="button" class="nx-tab @(tab == 0 ? "is-active" : null)" @onclick="() => tab = 0">@T[IdentityNexusStrings.Role.Details]</button>
             @for (int index = 0; index < Sections.Count; index++)
             {
                 int sectionTab = index + 1;
@@ -37,14 +37,14 @@
 
     <div class="nx-form" hidden="@(tab != 0)">
         <label class="nx-field">
-            <span>Name</span>
+            <span>@T[IdentityNexusStrings.Common.Name]</span>
             <input class="nf-input" @bind="name" />
         </label>
 
-        <h3>Claims</h3>
+        <h3>@T[IdentityNexusStrings.Common.Claims]</h3>
         @if (claims.Count == 0)
         {
-            <p class="nf-muted">No claims on this role.</p>
+            <p class="nf-muted">@T[IdentityNexusStrings.Role.NoClaims]</p>
         }
         else
         {
@@ -56,7 +56,7 @@
                             <strong>@ClaimTypeCatalog.DisplayName(claim.Type)</strong>
                             <span class="nf-muted nf-small">@claim.Value</span>
                         </span>
-                        <button type="button" class="nf-icon-button" aria-label="Remove claim" @onclick="() => claims.Remove(claim)">
+                        <button type="button" class="nf-icon-button" aria-label="@T[IdentityNexusStrings.Common.RemoveClaim]" @onclick="() => claims.Remove(claim)">
                             <Icon Name="x" />
                         </button>
                     </li>
@@ -65,28 +65,28 @@
         }
 
         <label class="nx-field">
-            <span>Type</span>
+            <span>@T[IdentityNexusStrings.Common.Type]</span>
             <select class="nf-input" @bind="claimTypeChoice">
-                <option value="">Choose a type</option>
+                <option value="">@T[IdentityNexusStrings.Common.ChooseType]</option>
                 @foreach (var option in ClaimTypeCatalog.All)
                 {
                     <option value="@option.Type">@option.Name</option>
                 }
-                <option value="custom">Custom</option>
+                <option value="custom">@T[IdentityNexusStrings.Common.Custom]</option>
             </select>
         </label>
         @if (claimTypeChoice == "custom")
         {
             <label class="nx-field">
-                <span>Custom type</span>
+                <span>@T[IdentityNexusStrings.Common.CustomType]</span>
                 <input class="nf-input" @bind="customClaimType" />
             </label>
         }
         <label class="nx-field">
-            <span>Value</span>
+            <span>@T[IdentityNexusStrings.Common.Value]</span>
             <input class="nf-input" @bind="claimValue" />
         </label>
-        <button type="button" class="nf-button" @onclick="AddClaim">Add claim</button>
+        <button type="button" class="nf-button" @onclick="AddClaim">@T[IdentityNexusStrings.Common.AddClaim]</button>
     </div>
 
     @if (Sections.Count > 0)
@@ -100,11 +100,11 @@
     <footer class="nx-details-footer">
         @if (!IsNew)
         {
-            <button type="button" class="nf-button nf-button-danger" disabled="@busy" @onclick="DeleteAsync">Delete</button>
+            <button type="button" class="nf-button nf-button-danger" disabled="@busy" @onclick="DeleteAsync">@T[IdentityNexusStrings.Common.Delete]</button>
         }
-        <button type="button" class="nf-button" @onclick="OnClose">Cancel</button>
+        <button type="button" class="nf-button" @onclick="OnClose">@T[IdentityNexusStrings.Common.Cancel]</button>
         <button type="button" class="nf-button nf-button-primary" disabled="@busy" @onclick="SaveAsync">
-            @(IsNew ? "Create" : "Save")
+            @T[IsNew ? IdentityNexusStrings.Common.Create : IdentityNexusStrings.Common.Save]
         </button>
     </footer>
 </aside>
@@ -171,14 +171,14 @@
         if (type.Length == 0 || value.Length == 0)
         {
             saved = false;
-            messages = ["Enter a claim type and a value."];
+            messages = [T[IdentityNexusStrings.Role.ClaimRequired]];
             return;
         }
 
         if (claims.Any(claim => claim.Type == type && claim.Value == value))
         {
             saved = false;
-            messages = ["That claim is already on the role."];
+            messages = [T[IdentityNexusStrings.Role.ClaimDuplicate]];
             return;
         }
 
@@ -195,7 +195,7 @@
         if (!result.IsSuccessStatus())
         {
             busy = false;
-            messages = [.. result.GetDisplayMessages()];
+            messages = [.. result.GetDisplayMessages(T)];
             return;
         }
 
@@ -222,7 +222,7 @@
             return;
         }
 
-        if (!await confirm.ShowAsync("Delete role", $"Delete {name}? Users keep their accounts, but they lose this role.", "Delete", isDestructive: true))
+        if (!await confirm.ShowAsync(T[IdentityNexusStrings.Role.DeleteTitle], T[IdentityNexusStrings.Role.DeleteBody, name], T[IdentityNexusStrings.Common.Delete], isDestructive: true))
         {
             return;
         }
@@ -233,7 +233,7 @@
         if (!result.IsSuccessStatus())
         {
             saved = false;
-            messages = [.. result.GetDisplayMessages()];
+            messages = [.. result.GetDisplayMessages(T)];
             return;
         }
 
