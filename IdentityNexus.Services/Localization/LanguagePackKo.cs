@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Korean text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackKo : ILanguagePack
+{
+    /// <summary>The Korean strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ko";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "ID",
+            [IdentityNexusStrings.Nav.Overview] = "개요",
+            [IdentityNexusStrings.Nav.Users] = "사용자",
+            [IdentityNexusStrings.Nav.Roles] = "역할",
+
+            [IdentityNexusStrings.Shell.Loading] = "로드 중",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "관리 인터페이스를 로드하지 못했습니다. 호스트가 정적 웹 자산을 제공하는지 확인하세요.",
+            [IdentityNexusStrings.Shell.BackToSite] = "사이트로 돌아가기",
+            [IdentityNexusStrings.Shell.SignOut] = "로그아웃",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "해당 페이지가 여기에 없습니다",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "링크가 IdentityNexus의 페이지와 일치하지 않습니다.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "개요로 돌아가기",
+
+            [IdentityNexusStrings.Common.Close] = "닫기",
+            [IdentityNexusStrings.Common.Cancel] = "취소",
+            [IdentityNexusStrings.Common.Create] = "만들기",
+            [IdentityNexusStrings.Common.Save] = "저장",
+            [IdentityNexusStrings.Common.Delete] = "삭제",
+            [IdentityNexusStrings.Common.Name] = "이름",
+            [IdentityNexusStrings.Common.Claims] = "클레임",
+            [IdentityNexusStrings.Common.Type] = "유형",
+            [IdentityNexusStrings.Common.Value] = "값",
+            [IdentityNexusStrings.Common.ChooseType] = "유형 선택",
+            [IdentityNexusStrings.Common.Custom] = "사용자 지정",
+            [IdentityNexusStrings.Common.CustomType] = "사용자 지정 유형",
+            [IdentityNexusStrings.Common.AddClaim] = "클레임 추가",
+            [IdentityNexusStrings.Common.RemoveClaim] = "클레임 제거",
+            [IdentityNexusStrings.Common.PreviousPage] = "이전 페이지",
+            [IdentityNexusStrings.Common.NextPage] = "다음 페이지",
+            [IdentityNexusStrings.Common.Page] = "{1}페이지 중 {0}페이지",
+
+            [IdentityNexusStrings.Overview.Intro] = "이 애플리케이션의 Identity 저장소에 있는 계정과 역할입니다.",
+            [IdentityNexusStrings.Overview.Loading] = "로드 중…",
+            [IdentityNexusStrings.Overview.LockedOut] = "잠김",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "이메일이 확인되지 않음",
+
+            [IdentityNexusStrings.Users.AccountCount] = "계정 {0}개",
+            [IdentityNexusStrings.Users.AccountsCount] = "계정 {0}개",
+            [IdentityNexusStrings.Users.New] = "새 사용자",
+            [IdentityNexusStrings.Users.Search] = "이름, 이메일 또는 전화 검색",
+            [IdentityNexusStrings.Users.AllRoles] = "모든 역할",
+            [IdentityNexusStrings.Users.LockedOut] = "잠김",
+            [IdentityNexusStrings.Users.Unconfirmed] = "확인되지 않음",
+            [IdentityNexusStrings.Users.NoneTitle] = "일치하는 사용자가 없습니다",
+            [IdentityNexusStrings.Users.NoneBody] = "다른 검색을 시도하거나 첫 계정을 만드세요.",
+            [IdentityNexusStrings.Users.ColumnUser] = "사용자",
+            [IdentityNexusStrings.Users.ColumnRoles] = "역할",
+            [IdentityNexusStrings.Users.ColumnStatus] = "상태",
+            [IdentityNexusStrings.Users.Locked] = "잠김",
+            [IdentityNexusStrings.Users.Active] = "활성",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "역할 {0}개",
+            [IdentityNexusStrings.Roles.RolesCount] = "역할 {0}개",
+            [IdentityNexusStrings.Roles.New] = "새 역할",
+            [IdentityNexusStrings.Roles.NoneTitle] = "아직 역할이 없습니다",
+            [IdentityNexusStrings.Roles.NoneBody] = "역할을 만든 다음 사용자의 액세스 탭에서 할당하세요.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "역할",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "클레임",
+
+            [IdentityNexusStrings.User.New] = "새 사용자",
+            [IdentityNexusStrings.User.Untitled] = "사용자",
+            [IdentityNexusStrings.User.Profile] = "프로필",
+            [IdentityNexusStrings.User.Access] = "액세스",
+            [IdentityNexusStrings.User.Security] = "보안",
+            [IdentityNexusStrings.User.UserName] = "사용자 이름",
+            [IdentityNexusStrings.User.Email] = "이메일",
+            [IdentityNexusStrings.User.EmailConfirmed] = "이메일 확인됨",
+            [IdentityNexusStrings.User.Phone] = "전화",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "전화 확인됨",
+            [IdentityNexusStrings.User.Password] = "암호",
+            [IdentityNexusStrings.User.ConfirmPassword] = "암호 확인",
+            [IdentityNexusStrings.User.NoRoles] = "아직 역할이 없습니다. 역할 페이지에서 만든 다음 돌아오세요.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "잠금 사용",
+            [IdentityNexusStrings.User.LockedOutNow] = "현재 잠김",
+            [IdentityNexusStrings.User.UntilUtc] = "까지(UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "계정을 잠긴 상태로 유지하려면 시간을 비워 두세요.",
+            [IdentityNexusStrings.User.TwoFactor] = "2단계 인증",
+            [IdentityNexusStrings.User.FailedAttempt] = "로그인 실패가 {0}회 있습니다. 잠금을 해제하면 횟수가 초기화됩니다.",
+            [IdentityNexusStrings.User.FailedAttempts] = "로그인 실패가 {0}회 있습니다. 잠금을 해제하면 횟수가 초기화됩니다.",
+            [IdentityNexusStrings.User.NoClaims] = "이 계정에는 클레임이 없습니다.",
+            [IdentityNexusStrings.User.NewPassword] = "새 암호",
+            [IdentityNexusStrings.User.SetPassword] = "암호 설정",
+            [IdentityNexusStrings.User.ExternalLogins] = "외부 로그인",
+            [IdentityNexusStrings.User.NoLogins] = "연결된 항목이 없습니다.",
+            [IdentityNexusStrings.User.RemoveLogin] = "로그인 제거",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "인증 앱 초기화",
+            [IdentityNexusStrings.User.Delete] = "사용자 삭제",
+            [IdentityNexusStrings.User.ClaimRequired] = "클레임 유형과 값을 입력하세요.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "해당 클레임이 계정에 이미 있습니다.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "암호가 일치하지 않습니다.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "암호가 업데이트되었습니다.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "로그인 제거",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "이 계정에서 {0} 로그인을 제거할까요?",
+            [IdentityNexusStrings.User.Remove] = "제거",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "인증 앱 초기화",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "2단계 인증이 꺼지고 인증 앱 키가 지워집니다.",
+            [IdentityNexusStrings.User.Reset] = "초기화",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "인증 앱이 초기화되었습니다.",
+            [IdentityNexusStrings.User.DeleteTitle] = "사용자 삭제",
+            [IdentityNexusStrings.User.DeleteBody] = "{0}을(를) 삭제할까요? 이 작업은 취소할 수 없습니다.",
+
+            [IdentityNexusStrings.Role.New] = "새 역할",
+            [IdentityNexusStrings.Role.Details] = "세부 정보",
+            [IdentityNexusStrings.Role.NoClaims] = "이 역할에는 클레임이 없습니다.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "클레임 유형과 값을 입력하세요.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "해당 클레임이 역할에 이미 있습니다.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "역할 삭제",
+            [IdentityNexusStrings.Role.DeleteBody] = "{0}을(를) 삭제할까요? 사용자는 계정을 유지하지만 이 역할을 잃습니다.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "해당 사용자는 더 이상 없습니다.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "사용자 이름이 필요합니다.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "이메일 주소가 필요합니다.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "암호가 필요합니다.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "사용자 이름과 이메일 주소가 필요합니다.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "사용자는 만들어졌지만 이후 변경에 실패했습니다. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "사용자는 만들어졌지만 로드할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "로그인한 계정은 잠글 수 없습니다.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "로그인한 계정은 삭제할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CheckUser] = "사용자를 확인하고 다시 시도하세요.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "하나 이상의 역할이 없습니다.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "해당 역할은 더 이상 없습니다.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "역할 이름이 필요합니다.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "역할 이름은 256자로 제한됩니다.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "역할은 저장되었지만 로드할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "개요를 로드할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "사용자를 검색할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "사용자를 로드할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "사용자를 만들 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "사용자를 업데이트할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "암호를 설정할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "외부 로그인을 제거할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "인증 앱을 초기화할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "사용자를 삭제할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "역할을 나열할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "역할을 로드할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "역할을 저장할 수 없습니다.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "역할을 삭제할 수 없습니다.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: 저장할 수 없습니다.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "해당 레코드는 더 이상 없습니다.",
+            [IdentityNexusStrings.Errors.Forbidden] = "이 작업을 수행할 수 없습니다.",
+            [IdentityNexusStrings.Errors.Conflict] = "이미 있는 항목과 충돌합니다.",
+            [IdentityNexusStrings.Errors.Invalid] = "제공된 값 중 일부가 유효하지 않았습니다.",
+            [IdentityNexusStrings.Errors.Generic] = "문제가 발생했습니다. 다시 시도하세요.",
+        };
+
+        return text;
+    }
+}

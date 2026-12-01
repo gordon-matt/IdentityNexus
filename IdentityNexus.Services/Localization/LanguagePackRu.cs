@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Russian text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackRu : ILanguagePack
+{
+    /// <summary>The Russian strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ru";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Удостоверение",
+            [IdentityNexusStrings.Nav.Overview] = "Обзор",
+            [IdentityNexusStrings.Nav.Users] = "Пользователи",
+            [IdentityNexusStrings.Nav.Roles] = "Роли",
+
+            [IdentityNexusStrings.Shell.Loading] = "Загрузка",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Не удалось загрузить интерфейс управления. Проверьте, что узел отдает статические веб-ресурсы.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Назад на сайт",
+            [IdentityNexusStrings.Shell.SignOut] = "Выйти",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Этой страницы здесь нет",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Ссылка не соответствует странице в IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Назад к обзору",
+
+            [IdentityNexusStrings.Common.Close] = "Закрыть",
+            [IdentityNexusStrings.Common.Cancel] = "Отмена",
+            [IdentityNexusStrings.Common.Create] = "Создать",
+            [IdentityNexusStrings.Common.Save] = "Сохранить",
+            [IdentityNexusStrings.Common.Delete] = "Удалить",
+            [IdentityNexusStrings.Common.Name] = "Имя",
+            [IdentityNexusStrings.Common.Claims] = "Утверждения",
+            [IdentityNexusStrings.Common.Type] = "Тип",
+            [IdentityNexusStrings.Common.Value] = "Значение",
+            [IdentityNexusStrings.Common.ChooseType] = "Выберите тип",
+            [IdentityNexusStrings.Common.Custom] = "Другое",
+            [IdentityNexusStrings.Common.CustomType] = "Свой тип",
+            [IdentityNexusStrings.Common.AddClaim] = "Добавить утверждение",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Удалить утверждение",
+            [IdentityNexusStrings.Common.PreviousPage] = "Предыдущая страница",
+            [IdentityNexusStrings.Common.NextPage] = "Следующая страница",
+            [IdentityNexusStrings.Common.Page] = "Страница {0} из {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Учетные записи и роли в хранилище Identity этого приложения.",
+            [IdentityNexusStrings.Overview.Loading] = "Загрузка…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Заблокирован",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "Электронная почта не подтверждена",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} учетная запись",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} учетных записей",
+            [IdentityNexusStrings.Users.New] = "Новый пользователь",
+            [IdentityNexusStrings.Users.Search] = "Поиск по имени, почте или телефону",
+            [IdentityNexusStrings.Users.AllRoles] = "Все роли",
+            [IdentityNexusStrings.Users.LockedOut] = "Заблокирован",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Не подтвержден",
+            [IdentityNexusStrings.Users.NoneTitle] = "Нет подходящих пользователей",
+            [IdentityNexusStrings.Users.NoneBody] = "Измените поиск или создайте первую учетную запись.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Пользователь",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Роли",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Состояние",
+            [IdentityNexusStrings.Users.Locked] = "Заблокирован",
+            [IdentityNexusStrings.Users.Active] = "Активен",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} роль",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} ролей",
+            [IdentityNexusStrings.Roles.New] = "Новая роль",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Ролей пока нет",
+            [IdentityNexusStrings.Roles.NoneBody] = "Создайте роль и назначьте ее на вкладке «Доступ» пользователя.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Роль",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Утверждения",
+
+            [IdentityNexusStrings.User.New] = "Новый пользователь",
+            [IdentityNexusStrings.User.Untitled] = "Пользователь",
+            [IdentityNexusStrings.User.Profile] = "Профиль",
+            [IdentityNexusStrings.User.Access] = "Доступ",
+            [IdentityNexusStrings.User.Security] = "Безопасность",
+            [IdentityNexusStrings.User.UserName] = "Имя пользователя",
+            [IdentityNexusStrings.User.Email] = "Электронная почта",
+            [IdentityNexusStrings.User.EmailConfirmed] = "Электронная почта подтверждена",
+            [IdentityNexusStrings.User.Phone] = "Телефон",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Телефон подтвержден",
+            [IdentityNexusStrings.User.Password] = "Пароль",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Подтвердите пароль",
+            [IdentityNexusStrings.User.NoRoles] = "Ролей пока нет. Создайте роль на странице «Роли» и вернитесь.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Блокировка включена",
+            [IdentityNexusStrings.User.LockedOutNow] = "Сейчас заблокирован",
+            [IdentityNexusStrings.User.UntilUtc] = "До (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Оставьте время пустым, чтобы учетная запись осталась заблокированной.",
+            [IdentityNexusStrings.User.TwoFactor] = "Двухфакторная проверка",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} неудачная попытка входа. Снятие блокировки сбрасывает счетчик.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} неудачных попыток входа. Снятие блокировки сбрасывает счетчик.",
+            [IdentityNexusStrings.User.NoClaims] = "На этой учетной записи нет утверждений.",
+            [IdentityNexusStrings.User.NewPassword] = "Новый пароль",
+            [IdentityNexusStrings.User.SetPassword] = "Задать пароль",
+            [IdentityNexusStrings.User.ExternalLogins] = "Внешние входы",
+            [IdentityNexusStrings.User.NoLogins] = "Нет привязанных.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Удалить вход",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Сбросить аутентификатор",
+            [IdentityNexusStrings.User.Delete] = "Удалить пользователя",
+            [IdentityNexusStrings.User.ClaimRequired] = "Введите тип утверждения и значение.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Это утверждение уже есть у учетной записи.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Пароли не совпадают.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Пароль обновлен.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Удалить вход",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Удалить вход {0} из этой учетной записи?",
+            [IdentityNexusStrings.User.Remove] = "Удалить",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Сбросить аутентификатор",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Это отключает двухфакторную проверку и очищает ключ аутентификатора.",
+            [IdentityNexusStrings.User.Reset] = "Сбросить",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Аутентификатор сброшен.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Удалить пользователя",
+            [IdentityNexusStrings.User.DeleteBody] = "Удалить {0}? Это нельзя отменить.",
+
+            [IdentityNexusStrings.Role.New] = "Новая роль",
+            [IdentityNexusStrings.Role.Details] = "Сведения",
+            [IdentityNexusStrings.Role.NoClaims] = "У этой роли нет утверждений.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Введите тип утверждения и значение.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Это утверждение уже есть у роли.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Удалить роль",
+            [IdentityNexusStrings.Role.DeleteBody] = "Удалить {0}? Пользователи сохранят учетные записи, но потеряют эту роль.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Этого пользователя больше нет.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Требуется имя пользователя.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Требуется адрес электронной почты.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Требуется пароль.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Требуются имя пользователя и адрес электронной почты.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Пользователь создан, но последующее изменение не выполнено. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Пользователь создан, но его не удалось загрузить.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Нельзя заблокировать учетную запись, с которой вы вошли.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Нельзя удалить учетную запись, с которой вы вошли.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Проверьте пользователя и повторите попытку.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Одной или нескольких ролей не существует.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Этой роли больше нет.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Требуется имя роли.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Имена ролей ограничены 256 символами.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Роль сохранена, но ее не удалось загрузить.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Не удалось загрузить обзор.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Не удалось найти пользователей.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Не удалось загрузить пользователя.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Не удалось создать пользователя.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Не удалось обновить пользователя.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Не удалось задать пароль.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Не удалось удалить внешний вход.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Не удалось сбросить аутентификатор.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Не удалось удалить пользователя.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Не удалось получить список ролей.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Не удалось загрузить роль.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Не удалось сохранить роль.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Не удалось удалить роль.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: не удалось сохранить.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Этой записи больше нет.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Вам это не разрешено.",
+            [IdentityNexusStrings.Errors.Conflict] = "Это конфликтует с тем, что уже существует.",
+            [IdentityNexusStrings.Errors.Invalid] = "Некоторые указанные значения недопустимы.",
+            [IdentityNexusStrings.Errors.Generic] = "Что-то пошло не так. Повторите попытку.",
+        };
+
+        return text;
+    }
+}

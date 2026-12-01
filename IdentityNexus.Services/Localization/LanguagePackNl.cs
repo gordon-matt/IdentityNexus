@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Dutch text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackNl : ILanguagePack
+{
+    /// <summary>The Dutch strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "nl";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Identiteit",
+            [IdentityNexusStrings.Nav.Overview] = "Overzicht",
+            [IdentityNexusStrings.Nav.Users] = "Gebruikers",
+            [IdentityNexusStrings.Nav.Roles] = "Rollen",
+
+            [IdentityNexusStrings.Shell.Loading] = "Laden",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "De beheerinterface kon niet worden geladen. Controleer of de host statische webassets aanbiedt.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Terug naar de site",
+            [IdentityNexusStrings.Shell.SignOut] = "Afmelden",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Die pagina is hier niet",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "De koppeling komt niet overeen met een pagina in IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Terug naar het overzicht",
+
+            [IdentityNexusStrings.Common.Close] = "Sluiten",
+            [IdentityNexusStrings.Common.Cancel] = "Annuleren",
+            [IdentityNexusStrings.Common.Create] = "Maken",
+            [IdentityNexusStrings.Common.Save] = "Opslaan",
+            [IdentityNexusStrings.Common.Delete] = "Verwijderen",
+            [IdentityNexusStrings.Common.Name] = "Naam",
+            [IdentityNexusStrings.Common.Claims] = "Claims",
+            [IdentityNexusStrings.Common.Type] = "Type",
+            [IdentityNexusStrings.Common.Value] = "Waarde",
+            [IdentityNexusStrings.Common.ChooseType] = "Kies een type",
+            [IdentityNexusStrings.Common.Custom] = "Aangepast",
+            [IdentityNexusStrings.Common.CustomType] = "Aangepast type",
+            [IdentityNexusStrings.Common.AddClaim] = "Claim toevoegen",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Claim verwijderen",
+            [IdentityNexusStrings.Common.PreviousPage] = "Vorige pagina",
+            [IdentityNexusStrings.Common.NextPage] = "Volgende pagina",
+            [IdentityNexusStrings.Common.Page] = "Pagina {0} van {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Accounts en rollen in het Identity-archief van deze toepassing.",
+            [IdentityNexusStrings.Overview.Loading] = "Laden…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Vergrendeld",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "E-mail niet bevestigd",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} account",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} accounts",
+            [IdentityNexusStrings.Users.New] = "Nieuwe gebruiker",
+            [IdentityNexusStrings.Users.Search] = "Zoek op naam, e-mail of telefoon",
+            [IdentityNexusStrings.Users.AllRoles] = "Alle rollen",
+            [IdentityNexusStrings.Users.LockedOut] = "Vergrendeld",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Niet bevestigd",
+            [IdentityNexusStrings.Users.NoneTitle] = "Geen overeenkomende gebruikers",
+            [IdentityNexusStrings.Users.NoneBody] = "Probeer een andere zoekopdracht, of maak het eerste account.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Gebruiker",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Rollen",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Status",
+            [IdentityNexusStrings.Users.Locked] = "Vergrendeld",
+            [IdentityNexusStrings.Users.Active] = "Actief",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} rol",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} rollen",
+            [IdentityNexusStrings.Roles.New] = "Nieuwe rol",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Nog geen rollen",
+            [IdentityNexusStrings.Roles.NoneBody] = "Maak er een en wijs die toe via het tabblad Toegang van een gebruiker.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Rol",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Claims",
+
+            [IdentityNexusStrings.User.New] = "Nieuwe gebruiker",
+            [IdentityNexusStrings.User.Untitled] = "Gebruiker",
+            [IdentityNexusStrings.User.Profile] = "Profiel",
+            [IdentityNexusStrings.User.Access] = "Toegang",
+            [IdentityNexusStrings.User.Security] = "Beveiliging",
+            [IdentityNexusStrings.User.UserName] = "Gebruikersnaam",
+            [IdentityNexusStrings.User.Email] = "E-mail",
+            [IdentityNexusStrings.User.EmailConfirmed] = "E-mail bevestigd",
+            [IdentityNexusStrings.User.Phone] = "Telefoon",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telefoon bevestigd",
+            [IdentityNexusStrings.User.Password] = "Wachtwoord",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Wachtwoord bevestigen",
+            [IdentityNexusStrings.User.NoRoles] = "Nog geen rollen. Maak er een op de pagina Rollen en kom daarna terug.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Vergrendeling ingeschakeld",
+            [IdentityNexusStrings.User.LockedOutNow] = "Nu vergrendeld",
+            [IdentityNexusStrings.User.UntilUtc] = "Tot (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Laat de tijd leeg om het account vergrendeld te houden.",
+            [IdentityNexusStrings.User.TwoFactor] = "Verificatie in twee stappen",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} mislukte aanmeldpoging. Het opheffen van de vergrendeling zet de teller terug.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} mislukte aanmeldpogingen. Het opheffen van de vergrendeling zet de teller terug.",
+            [IdentityNexusStrings.User.NoClaims] = "Geen claims op dit account.",
+            [IdentityNexusStrings.User.NewPassword] = "Nieuw wachtwoord",
+            [IdentityNexusStrings.User.SetPassword] = "Wachtwoord instellen",
+            [IdentityNexusStrings.User.ExternalLogins] = "Externe aanmeldingen",
+            [IdentityNexusStrings.User.NoLogins] = "Geen gekoppeld.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Aanmelding verwijderen",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Authenticator opnieuw instellen",
+            [IdentityNexusStrings.User.Delete] = "Gebruiker verwijderen",
+            [IdentityNexusStrings.User.ClaimRequired] = "Voer een claimtype en een waarde in.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Die claim staat al op het account.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "De wachtwoorden komen niet overeen.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Wachtwoord bijgewerkt.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Aanmelding verwijderen",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "De aanmelding {0} van dit account verwijderen?",
+            [IdentityNexusStrings.User.Remove] = "Verwijderen",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Authenticator opnieuw instellen",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Hiermee wordt verificatie in twee stappen uitgeschakeld en de authenticatorsleutel gewist.",
+            [IdentityNexusStrings.User.Reset] = "Opnieuw instellen",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Authenticator opnieuw ingesteld.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Gebruiker verwijderen",
+            [IdentityNexusStrings.User.DeleteBody] = "{0} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+
+            [IdentityNexusStrings.Role.New] = "Nieuwe rol",
+            [IdentityNexusStrings.Role.Details] = "Details",
+            [IdentityNexusStrings.Role.NoClaims] = "Geen claims op deze rol.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Voer een claimtype en een waarde in.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Die claim staat al op de rol.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Rol verwijderen",
+            [IdentityNexusStrings.Role.DeleteBody] = "{0} verwijderen? Gebruikers behouden hun account, maar verliezen deze rol.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Die gebruiker bestaat niet meer.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Een gebruikersnaam is verplicht.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Een e-mailadres is verplicht.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Een wachtwoord is verplicht.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Een gebruikersnaam en een e-mailadres zijn verplicht.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "De gebruiker is gemaakt, maar een volgende wijziging is mislukt. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "De gebruiker is gemaakt, maar kon niet worden geladen.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "U kunt het account waarmee u bent aangemeld niet vergrendelen.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "U kunt het account waarmee u bent aangemeld niet verwijderen.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Controleer de gebruiker en probeer het opnieuw.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Een of meer rollen bestaan niet.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Die rol bestaat niet meer.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Een rolnaam is verplicht.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Rolnamen zijn beperkt tot 256 tekens.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "De rol is opgeslagen, maar kon niet worden geladen.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Het overzicht kon niet worden geladen.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Gebruikers konden niet worden gezocht.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "De gebruiker kon niet worden geladen.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "De gebruiker kon niet worden gemaakt.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "De gebruiker kon niet worden bijgewerkt.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Het wachtwoord kon niet worden ingesteld.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "De externe aanmelding kon niet worden verwijderd.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "De authenticator kon niet opnieuw worden ingesteld.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "De gebruiker kon niet worden verwijderd.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "De rollen konden niet worden weergegeven.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "De rol kon niet worden geladen.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "De rol kon niet worden opgeslagen.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "De rol kon niet worden verwijderd.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: kon niet worden opgeslagen.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Die record bestaat niet meer.",
+            [IdentityNexusStrings.Errors.Forbidden] = "U mag dat niet doen.",
+            [IdentityNexusStrings.Errors.Conflict] = "Dat conflicteert met iets dat al bestaat.",
+            [IdentityNexusStrings.Errors.Invalid] = "Sommige opgegeven waarden waren ongeldig.",
+            [IdentityNexusStrings.Errors.Generic] = "Er is iets misgegaan. Probeer het opnieuw.",
+        };
+
+        return text;
+    }
+}

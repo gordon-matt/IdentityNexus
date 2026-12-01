@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Chinese (Simplified) text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackZhHans : ILanguagePack
+{
+    /// <summary>The Chinese (Simplified) strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "zh-Hans";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "标识",
+            [IdentityNexusStrings.Nav.Overview] = "概述",
+            [IdentityNexusStrings.Nav.Users] = "用户",
+            [IdentityNexusStrings.Nav.Roles] = "角色",
+
+            [IdentityNexusStrings.Shell.Loading] = "正在加载",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "无法加载管理界面。请检查主机是否提供静态 Web 资产。",
+            [IdentityNexusStrings.Shell.BackToSite] = "返回站点",
+            [IdentityNexusStrings.Shell.SignOut] = "退出",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "该页面不在这里",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "此链接与 IdentityNexus 中的页面不匹配。",
+            [IdentityNexusStrings.Shell.BackToOverview] = "返回概述",
+
+            [IdentityNexusStrings.Common.Close] = "关闭",
+            [IdentityNexusStrings.Common.Cancel] = "取消",
+            [IdentityNexusStrings.Common.Create] = "创建",
+            [IdentityNexusStrings.Common.Save] = "保存",
+            [IdentityNexusStrings.Common.Delete] = "删除",
+            [IdentityNexusStrings.Common.Name] = "名称",
+            [IdentityNexusStrings.Common.Claims] = "声明",
+            [IdentityNexusStrings.Common.Type] = "类型",
+            [IdentityNexusStrings.Common.Value] = "值",
+            [IdentityNexusStrings.Common.ChooseType] = "选择类型",
+            [IdentityNexusStrings.Common.Custom] = "自定义",
+            [IdentityNexusStrings.Common.CustomType] = "自定义类型",
+            [IdentityNexusStrings.Common.AddClaim] = "添加声明",
+            [IdentityNexusStrings.Common.RemoveClaim] = "移除声明",
+            [IdentityNexusStrings.Common.PreviousPage] = "上一页",
+            [IdentityNexusStrings.Common.NextPage] = "下一页",
+            [IdentityNexusStrings.Common.Page] = "第 {0} 页，共 {1} 页",
+
+            [IdentityNexusStrings.Overview.Intro] = "此应用程序 Identity 存储中的帐户和角色。",
+            [IdentityNexusStrings.Overview.Loading] = "正在加载…",
+            [IdentityNexusStrings.Overview.LockedOut] = "已锁定",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "电子邮件未确认",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} 个帐户",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} 个帐户",
+            [IdentityNexusStrings.Users.New] = "新建用户",
+            [IdentityNexusStrings.Users.Search] = "搜索姓名、电子邮件或电话",
+            [IdentityNexusStrings.Users.AllRoles] = "所有角色",
+            [IdentityNexusStrings.Users.LockedOut] = "已锁定",
+            [IdentityNexusStrings.Users.Unconfirmed] = "未确认",
+            [IdentityNexusStrings.Users.NoneTitle] = "没有匹配的用户",
+            [IdentityNexusStrings.Users.NoneBody] = "请尝试其他搜索，或创建第一个帐户。",
+            [IdentityNexusStrings.Users.ColumnUser] = "用户",
+            [IdentityNexusStrings.Users.ColumnRoles] = "角色",
+            [IdentityNexusStrings.Users.ColumnStatus] = "状态",
+            [IdentityNexusStrings.Users.Locked] = "已锁定",
+            [IdentityNexusStrings.Users.Active] = "活动",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} 个角色",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} 个角色",
+            [IdentityNexusStrings.Roles.New] = "新建角色",
+            [IdentityNexusStrings.Roles.NoneTitle] = "还没有角色",
+            [IdentityNexusStrings.Roles.NoneBody] = "创建一个角色，然后从用户的“访问”选项卡进行分配。",
+            [IdentityNexusStrings.Roles.ColumnRole] = "角色",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "声明",
+
+            [IdentityNexusStrings.User.New] = "新建用户",
+            [IdentityNexusStrings.User.Untitled] = "用户",
+            [IdentityNexusStrings.User.Profile] = "个人资料",
+            [IdentityNexusStrings.User.Access] = "访问",
+            [IdentityNexusStrings.User.Security] = "安全",
+            [IdentityNexusStrings.User.UserName] = "用户名",
+            [IdentityNexusStrings.User.Email] = "电子邮件",
+            [IdentityNexusStrings.User.EmailConfirmed] = "电子邮件已确认",
+            [IdentityNexusStrings.User.Phone] = "电话",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "电话已确认",
+            [IdentityNexusStrings.User.Password] = "密码",
+            [IdentityNexusStrings.User.ConfirmPassword] = "确认密码",
+            [IdentityNexusStrings.User.NoRoles] = "还没有角色。请在“角色”页创建一个，然后返回。",
+            [IdentityNexusStrings.User.LockoutEnabled] = "已启用锁定",
+            [IdentityNexusStrings.User.LockedOutNow] = "当前已锁定",
+            [IdentityNexusStrings.User.UntilUtc] = "直到 (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "将时间留空可保持帐户锁定。",
+            [IdentityNexusStrings.User.TwoFactor] = "双重身份验证",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} 次登录失败。清除锁定会重置计数。",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} 次登录失败。清除锁定会重置计数。",
+            [IdentityNexusStrings.User.NoClaims] = "此帐户没有声明。",
+            [IdentityNexusStrings.User.NewPassword] = "新密码",
+            [IdentityNexusStrings.User.SetPassword] = "设置密码",
+            [IdentityNexusStrings.User.ExternalLogins] = "外部登录",
+            [IdentityNexusStrings.User.NoLogins] = "未关联。",
+            [IdentityNexusStrings.User.RemoveLogin] = "移除登录",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "重置验证器",
+            [IdentityNexusStrings.User.Delete] = "删除用户",
+            [IdentityNexusStrings.User.ClaimRequired] = "请输入声明类型和值。",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "该声明已在帐户上。",
+            [IdentityNexusStrings.User.PasswordMismatch] = "密码不匹配。",
+            [IdentityNexusStrings.User.PasswordUpdated] = "密码已更新。",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "移除登录",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "从此帐户移除 {0} 登录?",
+            [IdentityNexusStrings.User.Remove] = "移除",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "重置验证器",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "这将关闭双重身份验证并清除验证器密钥。",
+            [IdentityNexusStrings.User.Reset] = "重置",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "验证器已重置。",
+            [IdentityNexusStrings.User.DeleteTitle] = "删除用户",
+            [IdentityNexusStrings.User.DeleteBody] = "删除 {0}? 此操作无法撤消。",
+
+            [IdentityNexusStrings.Role.New] = "新建角色",
+            [IdentityNexusStrings.Role.Details] = "详细信息",
+            [IdentityNexusStrings.Role.NoClaims] = "此角色没有声明。",
+            [IdentityNexusStrings.Role.ClaimRequired] = "请输入声明类型和值。",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "该声明已在角色上。",
+            [IdentityNexusStrings.Role.DeleteTitle] = "删除角色",
+            [IdentityNexusStrings.Role.DeleteBody] = "删除 {0}? 用户会保留帐户，但会失去此角色。",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "该用户已不存在。",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "必须填写用户名。",
+            [IdentityNexusStrings.Errors.EmailRequired] = "必须填写电子邮件地址。",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "必须填写密码。",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "必须填写用户名和电子邮件地址。",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "用户已创建，但后续更改失败。{0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "用户已创建，但无法加载。",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "不能锁定当前登录所用的帐户。",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "不能删除当前登录所用的帐户。",
+            [IdentityNexusStrings.Errors.CheckUser] = "请检查该用户，然后重试。",
+            [IdentityNexusStrings.Errors.RolesMissing] = "一个或多个角色不存在。",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "该角色已不存在。",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "必须填写角色名称。",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "角色名称最多 256 个字符。",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "角色已保存，但无法加载。",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "无法加载概述。",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "无法搜索用户。",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "无法加载用户。",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "无法创建用户。",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "无法更新用户。",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "无法设置密码。",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "无法移除外部登录。",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "无法重置验证器。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "无法删除用户。",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "无法列出角色。",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "无法加载角色。",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "无法保存角色。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "无法删除角色。",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}：无法保存。",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "该记录已不存在。",
+            [IdentityNexusStrings.Errors.Forbidden] = "不允许执行该操作。",
+            [IdentityNexusStrings.Errors.Conflict] = "这与已存在的内容冲突。",
+            [IdentityNexusStrings.Errors.Invalid] = "提供的某些值无效。",
+            [IdentityNexusStrings.Errors.Generic] = "出现问题。请重试。",
+        };
+
+        return text;
+    }
+}

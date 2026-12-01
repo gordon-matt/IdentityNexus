@@ -1,6 +1,7 @@
 using Heroicsoft.NetForge.Components;
 using Heroicsoft.NetForge.WebAssets;
 using IdentityNexus.Components;
+using Localize.Components;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 
@@ -24,6 +25,13 @@ public static class EndpointRouteBuilderExtensions
         /// </remarks>
         public RouteGroupBuilder MapIdentityNexus()
         {
+            if (endpoints is IApplicationBuilder app)
+            {
+                app.UseLocalize();
+            }
+
+            endpoints.MapLocalizeCulture();
+
             var options = endpoints.ServiceProvider.GetRequiredService<IOptions<IdentityNexusOptions>>().Value;
             endpoints.MapEmbeddedContent(typeof(EndpointRouteBuilderExtensions).Assembly);
             endpoints.MapNetForgeAssets();

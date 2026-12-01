@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Arabic text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackAr : ILanguagePack
+{
+    /// <summary>The Arabic strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ar";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "الهوية",
+            [IdentityNexusStrings.Nav.Overview] = "نظرة عامة",
+            [IdentityNexusStrings.Nav.Users] = "المستخدمون",
+            [IdentityNexusStrings.Nav.Roles] = "الأدوار",
+
+            [IdentityNexusStrings.Shell.Loading] = "جارٍ التحميل",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "تعذر تحميل واجهة الإدارة. تحقق من أن المضيف يقدّم أصول الويب الثابتة.",
+            [IdentityNexusStrings.Shell.BackToSite] = "العودة إلى الموقع",
+            [IdentityNexusStrings.Shell.SignOut] = "تسجيل الخروج",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "هذه الصفحة غير موجودة هنا",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "الرابط لا يطابق صفحة في IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "العودة إلى النظرة العامة",
+
+            [IdentityNexusStrings.Common.Close] = "إغلاق",
+            [IdentityNexusStrings.Common.Cancel] = "إلغاء",
+            [IdentityNexusStrings.Common.Create] = "إنشاء",
+            [IdentityNexusStrings.Common.Save] = "حفظ",
+            [IdentityNexusStrings.Common.Delete] = "حذف",
+            [IdentityNexusStrings.Common.Name] = "الاسم",
+            [IdentityNexusStrings.Common.Claims] = "المطالبات",
+            [IdentityNexusStrings.Common.Type] = "النوع",
+            [IdentityNexusStrings.Common.Value] = "القيمة",
+            [IdentityNexusStrings.Common.ChooseType] = "اختر نوعًا",
+            [IdentityNexusStrings.Common.Custom] = "مخصص",
+            [IdentityNexusStrings.Common.CustomType] = "نوع مخصص",
+            [IdentityNexusStrings.Common.AddClaim] = "إضافة مطالبة",
+            [IdentityNexusStrings.Common.RemoveClaim] = "إزالة المطالبة",
+            [IdentityNexusStrings.Common.PreviousPage] = "الصفحة السابقة",
+            [IdentityNexusStrings.Common.NextPage] = "الصفحة التالية",
+            [IdentityNexusStrings.Common.Page] = "صفحة {0} من {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "الحسابات والأدوار في مخزن Identity لهذا التطبيق.",
+            [IdentityNexusStrings.Overview.Loading] = "جارٍ التحميل…",
+            [IdentityNexusStrings.Overview.LockedOut] = "مقفل",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "البريد الإلكتروني غير مؤكد",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} حساب",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} حسابات",
+            [IdentityNexusStrings.Users.New] = "مستخدم جديد",
+            [IdentityNexusStrings.Users.Search] = "ابحث بالاسم أو البريد أو الهاتف",
+            [IdentityNexusStrings.Users.AllRoles] = "كل الأدوار",
+            [IdentityNexusStrings.Users.LockedOut] = "مقفل",
+            [IdentityNexusStrings.Users.Unconfirmed] = "غير مؤكد",
+            [IdentityNexusStrings.Users.NoneTitle] = "لا يوجد مستخدمون مطابقون",
+            [IdentityNexusStrings.Users.NoneBody] = "جرّب بحثًا آخر، أو أنشئ الحساب الأول.",
+            [IdentityNexusStrings.Users.ColumnUser] = "مستخدم",
+            [IdentityNexusStrings.Users.ColumnRoles] = "الأدوار",
+            [IdentityNexusStrings.Users.ColumnStatus] = "الحالة",
+            [IdentityNexusStrings.Users.Locked] = "مقفل",
+            [IdentityNexusStrings.Users.Active] = "نشط",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} دور",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} أدوار",
+            [IdentityNexusStrings.Roles.New] = "دور جديد",
+            [IdentityNexusStrings.Roles.NoneTitle] = "لا توجد أدوار بعد",
+            [IdentityNexusStrings.Roles.NoneBody] = "أنشئ دورًا، ثم عيّنه من علامة تبويب الوصول لدى المستخدم.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "دور",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "المطالبات",
+
+            [IdentityNexusStrings.User.New] = "مستخدم جديد",
+            [IdentityNexusStrings.User.Untitled] = "مستخدم",
+            [IdentityNexusStrings.User.Profile] = "ملف التعريف",
+            [IdentityNexusStrings.User.Access] = "الوصول",
+            [IdentityNexusStrings.User.Security] = "الأمان",
+            [IdentityNexusStrings.User.UserName] = "اسم المستخدم",
+            [IdentityNexusStrings.User.Email] = "البريد الإلكتروني",
+            [IdentityNexusStrings.User.EmailConfirmed] = "تم تأكيد البريد الإلكتروني",
+            [IdentityNexusStrings.User.Phone] = "الهاتف",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "تم تأكيد الهاتف",
+            [IdentityNexusStrings.User.Password] = "كلمة المرور",
+            [IdentityNexusStrings.User.ConfirmPassword] = "تأكيد كلمة المرور",
+            [IdentityNexusStrings.User.NoRoles] = "لا توجد أدوار بعد. أنشئ دورًا من صفحة الأدوار، ثم عُد.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "القفل مفعّل",
+            [IdentityNexusStrings.User.LockedOutNow] = "مقفل الآن",
+            [IdentityNexusStrings.User.UntilUtc] = "حتى (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "اترك الوقت فارغًا لإبقاء الحساب مقفلًا.",
+            [IdentityNexusStrings.User.TwoFactor] = "المصادقة الثنائية",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} محاولة تسجيل دخول فاشلة. إلغاء القفل يعيد العداد إلى الصفر.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} محاولات تسجيل دخول فاشلة. إلغاء القفل يعيد العداد إلى الصفر.",
+            [IdentityNexusStrings.User.NoClaims] = "لا توجد مطالبات على هذا الحساب.",
+            [IdentityNexusStrings.User.NewPassword] = "كلمة مرور جديدة",
+            [IdentityNexusStrings.User.SetPassword] = "تعيين كلمة المرور",
+            [IdentityNexusStrings.User.ExternalLogins] = "عمليات دخول خارجية",
+            [IdentityNexusStrings.User.NoLogins] = "لا يوجد ارتباط.",
+            [IdentityNexusStrings.User.RemoveLogin] = "إزالة تسجيل الدخول",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "إعادة تعيين تطبيق المصادقة",
+            [IdentityNexusStrings.User.Delete] = "حذف المستخدم",
+            [IdentityNexusStrings.User.ClaimRequired] = "أدخل نوع المطالبة وقيمة.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "هذه المطالبة موجودة بالفعل على الحساب.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "كلمتا المرور غير متطابقتين.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "تم تحديث كلمة المرور.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "إزالة تسجيل الدخول",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "هل تريد إزالة تسجيل الدخول {0} من هذا الحساب؟",
+            [IdentityNexusStrings.User.Remove] = "إزالة",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "إعادة تعيين تطبيق المصادقة",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "يؤدي هذا إلى إيقاف المصادقة الثنائية ومسح مفتاح تطبيق المصادقة.",
+            [IdentityNexusStrings.User.Reset] = "إعادة تعيين",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "تمت إعادة تعيين تطبيق المصادقة.",
+            [IdentityNexusStrings.User.DeleteTitle] = "حذف المستخدم",
+            [IdentityNexusStrings.User.DeleteBody] = "هل تريد حذف {0}؟ لا يمكن التراجع عن ذلك.",
+
+            [IdentityNexusStrings.Role.New] = "دور جديد",
+            [IdentityNexusStrings.Role.Details] = "التفاصيل",
+            [IdentityNexusStrings.Role.NoClaims] = "لا توجد مطالبات على هذا الدور.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "أدخل نوع المطالبة وقيمة.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "هذه المطالبة موجودة بالفعل على الدور.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "حذف الدور",
+            [IdentityNexusStrings.Role.DeleteBody] = "هل تريد حذف {0}؟ يحتفظ المستخدمون بحساباتهم، لكنهم يفقدون هذا الدور.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "هذا المستخدم لم يعد موجودًا.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "اسم المستخدم مطلوب.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "عنوان البريد الإلكتروني مطلوب.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "كلمة المرور مطلوبة.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "اسم المستخدم وعنوان البريد الإلكتروني مطلوبان.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "تم إنشاء المستخدم، لكن تغييرًا لاحقًا فشل. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "تم إنشاء المستخدم ولكن تعذر تحميله.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "لا يمكنك قفل الحساب الذي سجّلت الدخول به.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "لا يمكنك حذف الحساب الذي سجّلت الدخول به.",
+            [IdentityNexusStrings.Errors.CheckUser] = "تحقق من المستخدم وحاول مرة أخرى.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "دور واحد أو أكثر غير موجود.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "هذا الدور لم يعد موجودًا.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "اسم الدور مطلوب.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "أسماء الأدوار محدودة بـ 256 حرفًا.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "تم حفظ الدور ولكن تعذر تحميله.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "تعذر تحميل النظرة العامة.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "تعذر البحث عن المستخدمين.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "تعذر تحميل المستخدم.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "تعذر إنشاء المستخدم.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "تعذر تحديث المستخدم.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "تعذر تعيين كلمة المرور.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "تعذر إزالة تسجيل الدخول الخارجي.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "تعذر إعادة تعيين تطبيق المصادقة.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "تعذر حذف المستخدم.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "تعذر سرد الأدوار.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "تعذر تحميل الدور.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "تعذر حفظ الدور.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "تعذر حذف الدور.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: تعذر الحفظ.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "هذا السجل لم يعد موجودًا.",
+            [IdentityNexusStrings.Errors.Forbidden] = "غير مسموح لك بفعل ذلك.",
+            [IdentityNexusStrings.Errors.Conflict] = "يتعارض ذلك مع شيء موجود بالفعل.",
+            [IdentityNexusStrings.Errors.Invalid] = "بعض القيم المقدّمة لم تكن صالحة.",
+            [IdentityNexusStrings.Errors.Generic] = "حدث خطأ. يُرجى المحاولة مرة أخرى.",
+        };
+
+        return text;
+    }
+}

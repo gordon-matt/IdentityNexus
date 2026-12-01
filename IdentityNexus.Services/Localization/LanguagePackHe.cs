@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Hebrew text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackHe : ILanguagePack
+{
+    /// <summary>The Hebrew strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "he";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "זהות",
+            [IdentityNexusStrings.Nav.Overview] = "סקירה",
+            [IdentityNexusStrings.Nav.Users] = "משתמשים",
+            [IdentityNexusStrings.Nav.Roles] = "תפקידים",
+
+            [IdentityNexusStrings.Shell.Loading] = "טוען",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "לא ניתן לטעון את ממשק הניהול. יש לבדוק שהמארח מגיש נכסי אינטרנט סטטיים.",
+            [IdentityNexusStrings.Shell.BackToSite] = "חזרה לאתר",
+            [IdentityNexusStrings.Shell.SignOut] = "יציאה",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "הדף הזה לא נמצא כאן",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "הקישור לא תואם לדף ב-IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "חזרה לסקירה",
+
+            [IdentityNexusStrings.Common.Close] = "סגירה",
+            [IdentityNexusStrings.Common.Cancel] = "ביטול",
+            [IdentityNexusStrings.Common.Create] = "יצירה",
+            [IdentityNexusStrings.Common.Save] = "שמירה",
+            [IdentityNexusStrings.Common.Delete] = "מחיקה",
+            [IdentityNexusStrings.Common.Name] = "שם",
+            [IdentityNexusStrings.Common.Claims] = "תביעות",
+            [IdentityNexusStrings.Common.Type] = "סוג",
+            [IdentityNexusStrings.Common.Value] = "ערך",
+            [IdentityNexusStrings.Common.ChooseType] = "בחירת סוג",
+            [IdentityNexusStrings.Common.Custom] = "מותאם אישית",
+            [IdentityNexusStrings.Common.CustomType] = "סוג מותאם אישית",
+            [IdentityNexusStrings.Common.AddClaim] = "הוספת תביעה",
+            [IdentityNexusStrings.Common.RemoveClaim] = "הסרת תביעה",
+            [IdentityNexusStrings.Common.PreviousPage] = "הדף הקודם",
+            [IdentityNexusStrings.Common.NextPage] = "הדף הבא",
+            [IdentityNexusStrings.Common.Page] = "דף {0} מתוך {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "חשבונות ותפקידים במאגר ה-Identity של יישום זה.",
+            [IdentityNexusStrings.Overview.Loading] = "טוען…",
+            [IdentityNexusStrings.Overview.LockedOut] = "נעול",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "הדואר האלקטרוני לא אושר",
+
+            [IdentityNexusStrings.Users.AccountCount] = "חשבון {0}",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} חשבונות",
+            [IdentityNexusStrings.Users.New] = "משתמש חדש",
+            [IdentityNexusStrings.Users.Search] = "חיפוש שם, דואר אלקטרוני או טלפון",
+            [IdentityNexusStrings.Users.AllRoles] = "כל התפקידים",
+            [IdentityNexusStrings.Users.LockedOut] = "נעול",
+            [IdentityNexusStrings.Users.Unconfirmed] = "לא אושר",
+            [IdentityNexusStrings.Users.NoneTitle] = "אין משתמשים תואמים",
+            [IdentityNexusStrings.Users.NoneBody] = "יש לנסות חיפוש אחר, או ליצור את החשבון הראשון.",
+            [IdentityNexusStrings.Users.ColumnUser] = "משתמש",
+            [IdentityNexusStrings.Users.ColumnRoles] = "תפקידים",
+            [IdentityNexusStrings.Users.ColumnStatus] = "מצב",
+            [IdentityNexusStrings.Users.Locked] = "נעול",
+            [IdentityNexusStrings.Users.Active] = "פעיל",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "תפקיד {0}",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} תפקידים",
+            [IdentityNexusStrings.Roles.New] = "תפקיד חדש",
+            [IdentityNexusStrings.Roles.NoneTitle] = "אין עדיין תפקידים",
+            [IdentityNexusStrings.Roles.NoneBody] = "יש ליצור תפקיד ואז להקצות אותו מלשונית הגישה של משתמש.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "תפקיד",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "תביעות",
+
+            [IdentityNexusStrings.User.New] = "משתמש חדש",
+            [IdentityNexusStrings.User.Untitled] = "משתמש",
+            [IdentityNexusStrings.User.Profile] = "פרופיל",
+            [IdentityNexusStrings.User.Access] = "גישה",
+            [IdentityNexusStrings.User.Security] = "אבטחה",
+            [IdentityNexusStrings.User.UserName] = "שם משתמש",
+            [IdentityNexusStrings.User.Email] = "דואר אלקטרוני",
+            [IdentityNexusStrings.User.EmailConfirmed] = "הדואר האלקטרוני אושר",
+            [IdentityNexusStrings.User.Phone] = "טלפון",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "הטלפון אושר",
+            [IdentityNexusStrings.User.Password] = "סיסמה",
+            [IdentityNexusStrings.User.ConfirmPassword] = "אישור סיסמה",
+            [IdentityNexusStrings.User.NoRoles] = "אין עדיין תפקידים. יש ליצור תפקיד בדף התפקידים ואז לחזור.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "נעילה מופעלת",
+            [IdentityNexusStrings.User.LockedOutNow] = "נעול כעת",
+            [IdentityNexusStrings.User.UntilUtc] = "עד (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "יש להשאיר את השעה ריקה כדי שהחשבון יישאר נעול.",
+            [IdentityNexusStrings.User.TwoFactor] = "אימות דו-שלבי",
+            [IdentityNexusStrings.User.FailedAttempt] = "ניסיון כניסה כושל {0}. ניקוי הנעילה מאפס את המונה.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} ניסיונות כניסה כושלים. ניקוי הנעילה מאפס את המונה.",
+            [IdentityNexusStrings.User.NoClaims] = "אין תביעות בחשבון זה.",
+            [IdentityNexusStrings.User.NewPassword] = "סיסמה חדשה",
+            [IdentityNexusStrings.User.SetPassword] = "הגדרת סיסמה",
+            [IdentityNexusStrings.User.ExternalLogins] = "כניסות חיצוניות",
+            [IdentityNexusStrings.User.NoLogins] = "אין מקושרים.",
+            [IdentityNexusStrings.User.RemoveLogin] = "הסרת כניסה",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "איפוס מאמת",
+            [IdentityNexusStrings.User.Delete] = "מחיקת משתמש",
+            [IdentityNexusStrings.User.ClaimRequired] = "יש להזין סוג תביעה וערך.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "התביעה הזו כבר קיימת בחשבון.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "הסיסמאות אינן תואמות.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "הסיסמה עודכנה.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "הסרת כניסה",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "להסיר את הכניסה {0} מהחשבון הזה?",
+            [IdentityNexusStrings.User.Remove] = "הסרה",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "איפוס מאמת",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "פעולה זו מכבה אימות דו-שלבי ומוחקת את מפתח המאמת.",
+            [IdentityNexusStrings.User.Reset] = "איפוס",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "המאמת אופס.",
+            [IdentityNexusStrings.User.DeleteTitle] = "מחיקת משתמש",
+            [IdentityNexusStrings.User.DeleteBody] = "למחוק את {0}? לא ניתן לבטל פעולה זו.",
+
+            [IdentityNexusStrings.Role.New] = "תפקיד חדש",
+            [IdentityNexusStrings.Role.Details] = "פרטים",
+            [IdentityNexusStrings.Role.NoClaims] = "אין תביעות בתפקיד זה.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "יש להזין סוג תביעה וערך.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "התביעה הזו כבר קיימת בתפקיד.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "מחיקת תפקיד",
+            [IdentityNexusStrings.Role.DeleteBody] = "למחוק את {0}? המשתמשים שומרים על החשבונות, אך מאבדים תפקיד זה.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "המשתמש הזה כבר לא קיים.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "נדרש שם משתמש.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "נדרשת כתובת דואר אלקטרוני.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "נדרשת סיסמה.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "נדרשים שם משתמש וכתובת דואר אלקטרוני.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "המשתמש נוצר, אך שינוי המשך נכשל. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "המשתמש נוצר אך לא ניתן לטעון אותו.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "אי אפשר לנעול את החשבון שאיתו נכנסת.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "אי אפשר למחוק את החשבון שאיתו נכנסת.",
+            [IdentityNexusStrings.Errors.CheckUser] = "יש לבדוק את המשתמש ולנסות שוב.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "תפקיד אחד או יותר אינם קיימים.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "התפקיד הזה כבר לא קיים.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "נדרש שם תפקיד.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "שמות תפקידים מוגבלים ל-256 תווים.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "התפקיד נשמר אך לא ניתן לטעון אותו.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "לא ניתן לטעון את הסקירה.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "לא ניתן לחפש משתמשים.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "לא ניתן לטעון את המשתמש.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "לא ניתן ליצור את המשתמש.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "לא ניתן לעדכן את המשתמש.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "לא ניתן להגדיר את הסיסמה.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "לא ניתן להסיר את הכניסה החיצונית.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "לא ניתן לאפס את המאמת.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "לא ניתן למחוק את המשתמש.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "לא ניתן להציג את התפקידים.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "לא ניתן לטעון את התפקיד.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "לא ניתן לשמור את התפקיד.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "לא ניתן למחוק את התפקיד.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: לא ניתן לשמור.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "הרשומה הזו כבר לא קיימת.",
+            [IdentityNexusStrings.Errors.Forbidden] = "אין לך הרשאה לעשות זאת.",
+            [IdentityNexusStrings.Errors.Conflict] = "זה מתנגש עם משהו שכבר קיים.",
+            [IdentityNexusStrings.Errors.Invalid] = "חלק מהערכים שסופקו לא היו תקינים.",
+            [IdentityNexusStrings.Errors.Generic] = "משהו השתבש. יש לנסות שוב.",
+        };
+
+        return text;
+    }
+}

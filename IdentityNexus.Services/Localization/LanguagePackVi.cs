@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Vietnamese text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackVi : ILanguagePack
+{
+    /// <summary>The Vietnamese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "vi";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Định danh",
+            [IdentityNexusStrings.Nav.Overview] = "Tổng quan",
+            [IdentityNexusStrings.Nav.Users] = "Người dùng",
+            [IdentityNexusStrings.Nav.Roles] = "Vai trò",
+
+            [IdentityNexusStrings.Shell.Loading] = "Đang tải",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Không tải được giao diện quản trị. Hãy kiểm tra máy chủ có phục vụ tài nguyên web tĩnh hay không.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Về trang web",
+            [IdentityNexusStrings.Shell.SignOut] = "Đăng xuất",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Trang đó không có ở đây",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Liên kết không khớp với trang nào trong IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Về tổng quan",
+
+            [IdentityNexusStrings.Common.Close] = "Đóng",
+            [IdentityNexusStrings.Common.Cancel] = "Hủy",
+            [IdentityNexusStrings.Common.Create] = "Tạo",
+            [IdentityNexusStrings.Common.Save] = "Lưu",
+            [IdentityNexusStrings.Common.Delete] = "Xóa",
+            [IdentityNexusStrings.Common.Name] = "Tên",
+            [IdentityNexusStrings.Common.Claims] = "Xác nhận quyền",
+            [IdentityNexusStrings.Common.Type] = "Loại",
+            [IdentityNexusStrings.Common.Value] = "Giá trị",
+            [IdentityNexusStrings.Common.ChooseType] = "Chọn một loại",
+            [IdentityNexusStrings.Common.Custom] = "Tùy chỉnh",
+            [IdentityNexusStrings.Common.CustomType] = "Loại tùy chỉnh",
+            [IdentityNexusStrings.Common.AddClaim] = "Thêm xác nhận quyền",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Xóa xác nhận quyền",
+            [IdentityNexusStrings.Common.PreviousPage] = "Trang trước",
+            [IdentityNexusStrings.Common.NextPage] = "Trang sau",
+            [IdentityNexusStrings.Common.Page] = "Trang {0} / {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Tài khoản và vai trò trong kho Identity của ứng dụng này.",
+            [IdentityNexusStrings.Overview.Loading] = "Đang tải…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Đã khóa",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "Email chưa xác nhận",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} tài khoản",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} tài khoản",
+            [IdentityNexusStrings.Users.New] = "Người dùng mới",
+            [IdentityNexusStrings.Users.Search] = "Tìm tên, email hoặc điện thoại",
+            [IdentityNexusStrings.Users.AllRoles] = "Mọi vai trò",
+            [IdentityNexusStrings.Users.LockedOut] = "Đã khóa",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Chưa xác nhận",
+            [IdentityNexusStrings.Users.NoneTitle] = "Không có người dùng nào khớp",
+            [IdentityNexusStrings.Users.NoneBody] = "Hãy thử tìm kiếm khác, hoặc tạo tài khoản đầu tiên.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Người dùng",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Vai trò",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Trạng thái",
+            [IdentityNexusStrings.Users.Locked] = "Đã khóa",
+            [IdentityNexusStrings.Users.Active] = "Đang hoạt động",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} vai trò",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} vai trò",
+            [IdentityNexusStrings.Roles.New] = "Vai trò mới",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Chưa có vai trò",
+            [IdentityNexusStrings.Roles.NoneBody] = "Hãy tạo một vai trò, rồi gán từ tab Truy cập của người dùng.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Vai trò",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Xác nhận quyền",
+
+            [IdentityNexusStrings.User.New] = "Người dùng mới",
+            [IdentityNexusStrings.User.Untitled] = "Người dùng",
+            [IdentityNexusStrings.User.Profile] = "Hồ sơ",
+            [IdentityNexusStrings.User.Access] = "Truy cập",
+            [IdentityNexusStrings.User.Security] = "Bảo mật",
+            [IdentityNexusStrings.User.UserName] = "Tên người dùng",
+            [IdentityNexusStrings.User.Email] = "Email",
+            [IdentityNexusStrings.User.EmailConfirmed] = "Đã xác nhận email",
+            [IdentityNexusStrings.User.Phone] = "Điện thoại",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Đã xác nhận điện thoại",
+            [IdentityNexusStrings.User.Password] = "Mật khẩu",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Xác nhận mật khẩu",
+            [IdentityNexusStrings.User.NoRoles] = "Chưa có vai trò. Hãy tạo một vai trò ở trang Vai trò, rồi quay lại.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Đã bật khóa",
+            [IdentityNexusStrings.User.LockedOutNow] = "Đang bị khóa",
+            [IdentityNexusStrings.User.UntilUtc] = "Đến (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Để trống thời gian nếu muốn giữ tài khoản bị khóa.",
+            [IdentityNexusStrings.User.TwoFactor] = "Xác thực hai yếu tố",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} lần đăng nhập thất bại. Xóa khóa sẽ đặt lại bộ đếm.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} lần đăng nhập thất bại. Xóa khóa sẽ đặt lại bộ đếm.",
+            [IdentityNexusStrings.User.NoClaims] = "Không có xác nhận quyền trên tài khoản này.",
+            [IdentityNexusStrings.User.NewPassword] = "Mật khẩu mới",
+            [IdentityNexusStrings.User.SetPassword] = "Đặt mật khẩu",
+            [IdentityNexusStrings.User.ExternalLogins] = "Đăng nhập bên ngoài",
+            [IdentityNexusStrings.User.NoLogins] = "Chưa liên kết.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Xóa đăng nhập",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Đặt lại ứng dụng xác thực",
+            [IdentityNexusStrings.User.Delete] = "Xóa người dùng",
+            [IdentityNexusStrings.User.ClaimRequired] = "Nhập loại xác nhận quyền và một giá trị.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Xác nhận quyền đó đã có trên tài khoản.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Mật khẩu không khớp.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Đã cập nhật mật khẩu.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Xóa đăng nhập",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Xóa đăng nhập {0} khỏi tài khoản này?",
+            [IdentityNexusStrings.User.Remove] = "Xóa",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Đặt lại ứng dụng xác thực",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Thao tác này tắt xác thực hai yếu tố và xóa khóa của ứng dụng xác thực.",
+            [IdentityNexusStrings.User.Reset] = "Đặt lại",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Đã đặt lại ứng dụng xác thực.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Xóa người dùng",
+            [IdentityNexusStrings.User.DeleteBody] = "Xóa {0}? Thao tác này không thể hoàn tác.",
+
+            [IdentityNexusStrings.Role.New] = "Vai trò mới",
+            [IdentityNexusStrings.Role.Details] = "Chi tiết",
+            [IdentityNexusStrings.Role.NoClaims] = "Không có xác nhận quyền trên vai trò này.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Nhập loại xác nhận quyền và một giá trị.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Xác nhận quyền đó đã có trên vai trò.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Xóa vai trò",
+            [IdentityNexusStrings.Role.DeleteBody] = "Xóa {0}? Người dùng giữ tài khoản, nhưng mất vai trò này.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Người dùng đó không còn tồn tại.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Cần có tên người dùng.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Cần có địa chỉ email.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Cần có mật khẩu.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Cần có tên người dùng và địa chỉ email.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Đã tạo người dùng, nhưng một thay đổi tiếp theo thất bại. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Đã tạo người dùng nhưng không tải được.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Bạn không thể khóa tài khoản đang dùng để đăng nhập.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Bạn không thể xóa tài khoản đang dùng để đăng nhập.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Hãy kiểm tra người dùng và thử lại.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Một hoặc nhiều vai trò không tồn tại.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Vai trò đó không còn tồn tại.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Cần có tên vai trò.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Tên vai trò được giới hạn ở 256 ký tự.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Đã lưu vai trò nhưng không tải được.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Không tải được phần tổng quan.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Không tìm được người dùng.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Không tải được người dùng.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Không tạo được người dùng.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Không cập nhật được người dùng.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Không đặt được mật khẩu.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Không xóa được đăng nhập bên ngoài.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Không đặt lại được ứng dụng xác thực.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Không xóa được người dùng.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Không liệt kê được vai trò.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Không tải được vai trò.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Không lưu được vai trò.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Không xóa được vai trò.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: không lưu được.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Bản ghi đó không còn tồn tại.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Bạn không được phép làm việc đó.",
+            [IdentityNexusStrings.Errors.Conflict] = "Điều đó xung đột với thứ đã tồn tại.",
+            [IdentityNexusStrings.Errors.Invalid] = "Một số giá trị đã cung cấp không hợp lệ.",
+            [IdentityNexusStrings.Errors.Generic] = "Đã xảy ra lỗi. Hãy thử lại.",
+        };
+
+        return text;
+    }
+}

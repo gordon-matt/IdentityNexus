@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Turkish text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackTr : ILanguagePack
+{
+    /// <summary>The Turkish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "tr";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Kimlik",
+            [IdentityNexusStrings.Nav.Overview] = "Genel bakış",
+            [IdentityNexusStrings.Nav.Users] = "Kullanıcılar",
+            [IdentityNexusStrings.Nav.Roles] = "Roller",
+
+            [IdentityNexusStrings.Shell.Loading] = "Yükleniyor",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Yönetim arayüzü yüklenemedi. Ana bilgisayarın statik web varlıklarını sunduğunu denetleyin.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Siteye dön",
+            [IdentityNexusStrings.Shell.SignOut] = "Oturumu kapat",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Bu sayfa burada yok",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Bağlantı, IdentityNexus içindeki bir sayfayla eşleşmiyor.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Genel bakışa dön",
+
+            [IdentityNexusStrings.Common.Close] = "Kapat",
+            [IdentityNexusStrings.Common.Cancel] = "İptal",
+            [IdentityNexusStrings.Common.Create] = "Oluştur",
+            [IdentityNexusStrings.Common.Save] = "Kaydet",
+            [IdentityNexusStrings.Common.Delete] = "Sil",
+            [IdentityNexusStrings.Common.Name] = "Ad",
+            [IdentityNexusStrings.Common.Claims] = "Talepler",
+            [IdentityNexusStrings.Common.Type] = "Tür",
+            [IdentityNexusStrings.Common.Value] = "Değer",
+            [IdentityNexusStrings.Common.ChooseType] = "Bir tür seçin",
+            [IdentityNexusStrings.Common.Custom] = "Özel",
+            [IdentityNexusStrings.Common.CustomType] = "Özel tür",
+            [IdentityNexusStrings.Common.AddClaim] = "Talep ekle",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Talebi kaldır",
+            [IdentityNexusStrings.Common.PreviousPage] = "Önceki sayfa",
+            [IdentityNexusStrings.Common.NextPage] = "Sonraki sayfa",
+            [IdentityNexusStrings.Common.Page] = "Sayfa {0} / {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Bu uygulamanın Identity deposundaki hesaplar ve roller.",
+            [IdentityNexusStrings.Overview.Loading] = "Yükleniyor…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Kilitli",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "E-posta doğrulanmadı",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} hesap",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} hesap",
+            [IdentityNexusStrings.Users.New] = "Yeni kullanıcı",
+            [IdentityNexusStrings.Users.Search] = "Ad, e-posta veya telefon ara",
+            [IdentityNexusStrings.Users.AllRoles] = "Tüm roller",
+            [IdentityNexusStrings.Users.LockedOut] = "Kilitli",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Doğrulanmamış",
+            [IdentityNexusStrings.Users.NoneTitle] = "Eşleşen kullanıcı yok",
+            [IdentityNexusStrings.Users.NoneBody] = "Başka bir arama deneyin veya ilk hesabı oluşturun.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Kullanıcı",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Roller",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Durum",
+            [IdentityNexusStrings.Users.Locked] = "Kilitli",
+            [IdentityNexusStrings.Users.Active] = "Etkin",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} rol",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} rol",
+            [IdentityNexusStrings.Roles.New] = "Yeni rol",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Henüz rol yok",
+            [IdentityNexusStrings.Roles.NoneBody] = "Bir rol oluşturun, sonra bir kullanıcının Erişim sekmesinden atayın.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Rol",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Talepler",
+
+            [IdentityNexusStrings.User.New] = "Yeni kullanıcı",
+            [IdentityNexusStrings.User.Untitled] = "Kullanıcı",
+            [IdentityNexusStrings.User.Profile] = "Profil",
+            [IdentityNexusStrings.User.Access] = "Erişim",
+            [IdentityNexusStrings.User.Security] = "Güvenlik",
+            [IdentityNexusStrings.User.UserName] = "Kullanıcı adı",
+            [IdentityNexusStrings.User.Email] = "E-posta",
+            [IdentityNexusStrings.User.EmailConfirmed] = "E-posta doğrulandı",
+            [IdentityNexusStrings.User.Phone] = "Telefon",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telefon doğrulandı",
+            [IdentityNexusStrings.User.Password] = "Parola",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Parolayı onayla",
+            [IdentityNexusStrings.User.NoRoles] = "Henüz rol yok. Roller sayfasından bir tane oluşturun, sonra geri dönün.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Kilitleme etkin",
+            [IdentityNexusStrings.User.LockedOutNow] = "Şu anda kilitli",
+            [IdentityNexusStrings.User.UntilUtc] = "Şu zamana kadar (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Hesabın kilitli kalması için saati boş bırakın.",
+            [IdentityNexusStrings.User.TwoFactor] = "İki aşamalı kimlik doğrulama",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} başarısız oturum açma denemesi. Kilidi kaldırmak sayacı sıfırlar.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} başarısız oturum açma denemesi var. Kilidi kaldırmak sayacı sıfırlar.",
+            [IdentityNexusStrings.User.NoClaims] = "Bu hesapta talep yok.",
+            [IdentityNexusStrings.User.NewPassword] = "Yeni parola",
+            [IdentityNexusStrings.User.SetPassword] = "Parola ayarla",
+            [IdentityNexusStrings.User.ExternalLogins] = "Dış oturumlar",
+            [IdentityNexusStrings.User.NoLogins] = "Bağlı yok.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Oturumu kaldır",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Kimlik doğrulayıcıyı sıfırla",
+            [IdentityNexusStrings.User.Delete] = "Kullanıcıyı sil",
+            [IdentityNexusStrings.User.ClaimRequired] = "Bir talep türü ve bir değer girin.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Bu talep hesapta zaten var.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Parolalar eşleşmiyor.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Parola güncellendi.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Oturumu kaldır",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "{0} oturumu bu hesaptan kaldırılsın mı?",
+            [IdentityNexusStrings.User.Remove] = "Kaldır",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Kimlik doğrulayıcıyı sıfırla",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Bu, iki aşamalı kimlik doğrulamayı kapatır ve kimlik doğrulayıcı anahtarını temizler.",
+            [IdentityNexusStrings.User.Reset] = "Sıfırla",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Kimlik doğrulayıcı sıfırlandı.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Kullanıcıyı sil",
+            [IdentityNexusStrings.User.DeleteBody] = "{0} silinsin mi? Bu işlem geri alınamaz.",
+
+            [IdentityNexusStrings.Role.New] = "Yeni rol",
+            [IdentityNexusStrings.Role.Details] = "Ayrıntılar",
+            [IdentityNexusStrings.Role.NoClaims] = "Bu rolde talep yok.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Bir talep türü ve bir değer girin.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Bu talep rolde zaten var.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Rolü sil",
+            [IdentityNexusStrings.Role.DeleteBody] = "{0} silinsin mi? Kullanıcılar hesaplarını korur, ancak bu rolü kaybeder.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Bu kullanıcı artık yok.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Kullanıcı adı gerekli.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Bir e-posta adresi gerekli.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Bir parola gerekli.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Kullanıcı adı ve e-posta adresi gerekli.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Kullanıcı oluşturuldu, ancak sonraki bir değişiklik başarısız oldu. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Kullanıcı oluşturuldu ancak yüklenemedi.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Oturum açtığınız hesabı kilitleyemezsiniz.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Oturum açtığınız hesabı silemezsiniz.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Kullanıcıyı denetleyip yeniden deneyin.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Bir veya daha fazla rol yok.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Bu rol artık yok.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Rol adı gerekli.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Rol adları 256 karakterle sınırlıdır.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Rol kaydedildi ancak yüklenemedi.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Genel bakış yüklenemedi.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Kullanıcılar aranamadı.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Kullanıcı yüklenemedi.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Kullanıcı oluşturulamadı.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Kullanıcı güncelleştirilemedi.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Parola ayarlanamadı.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Dış oturum kaldırılamadı.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Kimlik doğrulayıcı sıfırlanamadı.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Kullanıcı silinemedi.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Roller listelenemedi.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Rol yüklenemedi.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Rol kaydedilemedi.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Rol silinemedi.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: kaydedilemedi.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Bu kayıt artık yok.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Bunu yapmanıza izin verilmiyor.",
+            [IdentityNexusStrings.Errors.Conflict] = "Bu, zaten var olan bir şeyle çakışıyor.",
+            [IdentityNexusStrings.Errors.Invalid] = "Sağlanan değerlerden bazıları geçerli değildi.",
+            [IdentityNexusStrings.Errors.Generic] = "Bir sorun oluştu. Lütfen yeniden deneyin.",
+        };
+
+        return text;
+    }
+}

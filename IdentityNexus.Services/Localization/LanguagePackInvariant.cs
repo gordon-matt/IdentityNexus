@@ -2,8 +2,8 @@ namespace IdentityNexus.Services.Localization;
 
 /// <summary>
 /// English text shipped with IdentityNexus. The culture is invariant, so it is the fallback
-/// when a host has no translation. Another assembly can ship a pack for a specific culture
-/// and use <see cref="IdentityNexusStrings"/> for the keys.
+/// when a request culture has no translation. Packs for specific cultures are the other
+/// <see cref="ILanguagePack"/> classes in this namespace.
 /// </summary>
 [LocalizePack]
 public sealed class LanguagePackInvariant : ILanguagePack

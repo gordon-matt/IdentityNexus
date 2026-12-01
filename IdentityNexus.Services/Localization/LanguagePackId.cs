@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Indonesian text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackId : ILanguagePack
+{
+    /// <summary>The Indonesian strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "id";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Identitas",
+            [IdentityNexusStrings.Nav.Overview] = "Ringkasan",
+            [IdentityNexusStrings.Nav.Users] = "Pengguna",
+            [IdentityNexusStrings.Nav.Roles] = "Peran",
+
+            [IdentityNexusStrings.Shell.Loading] = "Memuat",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Antarmuka pengelolaan tidak dapat dimuat. Periksa apakah host menyajikan aset web statis.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Kembali ke situs",
+            [IdentityNexusStrings.Shell.SignOut] = "Keluar",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Halaman itu tidak ada di sini",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Tautan tidak cocok dengan halaman di IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Kembali ke ringkasan",
+
+            [IdentityNexusStrings.Common.Close] = "Tutup",
+            [IdentityNexusStrings.Common.Cancel] = "Batal",
+            [IdentityNexusStrings.Common.Create] = "Buat",
+            [IdentityNexusStrings.Common.Save] = "Simpan",
+            [IdentityNexusStrings.Common.Delete] = "Hapus",
+            [IdentityNexusStrings.Common.Name] = "Nama",
+            [IdentityNexusStrings.Common.Claims] = "Klaim",
+            [IdentityNexusStrings.Common.Type] = "Jenis",
+            [IdentityNexusStrings.Common.Value] = "Nilai",
+            [IdentityNexusStrings.Common.ChooseType] = "Pilih jenis",
+            [IdentityNexusStrings.Common.Custom] = "Kustom",
+            [IdentityNexusStrings.Common.CustomType] = "Jenis kustom",
+            [IdentityNexusStrings.Common.AddClaim] = "Tambah klaim",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Hapus klaim",
+            [IdentityNexusStrings.Common.PreviousPage] = "Halaman sebelumnya",
+            [IdentityNexusStrings.Common.NextPage] = "Halaman berikutnya",
+            [IdentityNexusStrings.Common.Page] = "Halaman {0} dari {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Akun dan peran di penyimpanan Identity aplikasi ini.",
+            [IdentityNexusStrings.Overview.Loading] = "Memuat…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Terkunci",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "Email belum dikonfirmasi",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} akun",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} akun",
+            [IdentityNexusStrings.Users.New] = "Pengguna baru",
+            [IdentityNexusStrings.Users.Search] = "Cari nama, email, atau telepon",
+            [IdentityNexusStrings.Users.AllRoles] = "Semua peran",
+            [IdentityNexusStrings.Users.LockedOut] = "Terkunci",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Belum dikonfirmasi",
+            [IdentityNexusStrings.Users.NoneTitle] = "Tidak ada pengguna yang cocok",
+            [IdentityNexusStrings.Users.NoneBody] = "Coba pencarian lain, atau buat akun pertama.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Pengguna",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Peran",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Status",
+            [IdentityNexusStrings.Users.Locked] = "Terkunci",
+            [IdentityNexusStrings.Users.Active] = "Aktif",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} peran",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} peran",
+            [IdentityNexusStrings.Roles.New] = "Peran baru",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Belum ada peran",
+            [IdentityNexusStrings.Roles.NoneBody] = "Buat satu, lalu tetapkan dari tab Akses pengguna.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Peran",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Klaim",
+
+            [IdentityNexusStrings.User.New] = "Pengguna baru",
+            [IdentityNexusStrings.User.Untitled] = "Pengguna",
+            [IdentityNexusStrings.User.Profile] = "Profil",
+            [IdentityNexusStrings.User.Access] = "Akses",
+            [IdentityNexusStrings.User.Security] = "Keamanan",
+            [IdentityNexusStrings.User.UserName] = "Nama pengguna",
+            [IdentityNexusStrings.User.Email] = "Email",
+            [IdentityNexusStrings.User.EmailConfirmed] = "Email dikonfirmasi",
+            [IdentityNexusStrings.User.Phone] = "Telepon",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telepon dikonfirmasi",
+            [IdentityNexusStrings.User.Password] = "Kata sandi",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Konfirmasi kata sandi",
+            [IdentityNexusStrings.User.NoRoles] = "Belum ada peran. Buat satu dari halaman Peran, lalu kembali.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Penguncian diaktifkan",
+            [IdentityNexusStrings.User.LockedOutNow] = "Sedang terkunci",
+            [IdentityNexusStrings.User.UntilUtc] = "Hingga (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Biarkan waktu kosong agar akun tetap terkunci.",
+            [IdentityNexusStrings.User.TwoFactor] = "Autentikasi dua faktor",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} percobaan masuk yang gagal. Menghapus penguncian mengatur ulang hitungan.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} percobaan masuk yang gagal. Menghapus penguncian mengatur ulang hitungan.",
+            [IdentityNexusStrings.User.NoClaims] = "Tidak ada klaim pada akun ini.",
+            [IdentityNexusStrings.User.NewPassword] = "Kata sandi baru",
+            [IdentityNexusStrings.User.SetPassword] = "Atur kata sandi",
+            [IdentityNexusStrings.User.ExternalLogins] = "Masuk eksternal",
+            [IdentityNexusStrings.User.NoLogins] = "Tidak ada yang ditautkan.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Hapus masuk",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Atur ulang pengautentikasi",
+            [IdentityNexusStrings.User.Delete] = "Hapus pengguna",
+            [IdentityNexusStrings.User.ClaimRequired] = "Masukkan jenis klaim dan nilai.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Klaim itu sudah ada pada akun.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Kata sandi tidak cocok.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Kata sandi diperbarui.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Hapus masuk",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Hapus masuk {0} dari akun ini?",
+            [IdentityNexusStrings.User.Remove] = "Hapus",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Atur ulang pengautentikasi",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Ini menonaktifkan autentikasi dua faktor dan menghapus kunci pengautentikasi.",
+            [IdentityNexusStrings.User.Reset] = "Atur ulang",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Pengautentikasi diatur ulang.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Hapus pengguna",
+            [IdentityNexusStrings.User.DeleteBody] = "Hapus {0}? Tindakan ini tidak dapat diurungkan.",
+
+            [IdentityNexusStrings.Role.New] = "Peran baru",
+            [IdentityNexusStrings.Role.Details] = "Detail",
+            [IdentityNexusStrings.Role.NoClaims] = "Tidak ada klaim pada peran ini.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Masukkan jenis klaim dan nilai.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Klaim itu sudah ada pada peran.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Hapus peran",
+            [IdentityNexusStrings.Role.DeleteBody] = "Hapus {0}? Pengguna tetap memiliki akun, tetapi kehilangan peran ini.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Pengguna itu sudah tidak ada.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Nama pengguna wajib diisi.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Alamat email wajib diisi.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Kata sandi wajib diisi.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Nama pengguna dan alamat email wajib diisi.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Pengguna dibuat, tetapi perubahan lanjutan gagal. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Pengguna dibuat tetapi tidak dapat dimuat.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Anda tidak dapat mengunci akun yang sedang Anda gunakan untuk masuk.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Anda tidak dapat menghapus akun yang sedang Anda gunakan untuk masuk.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Periksa pengguna dan coba lagi.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Satu atau beberapa peran tidak ada.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Peran itu sudah tidak ada.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Nama peran wajib diisi.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Nama peran dibatasi hingga 256 karakter.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Peran disimpan tetapi tidak dapat dimuat.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Tidak dapat memuat ringkasan.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Tidak dapat mencari pengguna.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Tidak dapat memuat pengguna.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Tidak dapat membuat pengguna.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Tidak dapat memperbarui pengguna.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Tidak dapat mengatur kata sandi.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Tidak dapat menghapus masuk eksternal.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Tidak dapat mengatur ulang pengautentikasi.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Tidak dapat menghapus pengguna.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Tidak dapat mencantumkan peran.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Tidak dapat memuat peran.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Tidak dapat menyimpan peran.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Tidak dapat menghapus peran.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: tidak dapat disimpan.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Catatan itu sudah tidak ada.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Anda tidak diizinkan melakukan itu.",
+            [IdentityNexusStrings.Errors.Conflict] = "Itu bentrok dengan sesuatu yang sudah ada.",
+            [IdentityNexusStrings.Errors.Invalid] = "Beberapa nilai yang diberikan tidak valid.",
+            [IdentityNexusStrings.Errors.Generic] = "Terjadi kesalahan. Silakan coba lagi.",
+        };
+
+        return text;
+    }
+}

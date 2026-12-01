@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Swedish text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackSv : ILanguagePack
+{
+    /// <summary>The Swedish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "sv";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Identitet",
+            [IdentityNexusStrings.Nav.Overview] = "Översikt",
+            [IdentityNexusStrings.Nav.Users] = "Användare",
+            [IdentityNexusStrings.Nav.Roles] = "Roller",
+
+            [IdentityNexusStrings.Shell.Loading] = "Läser in",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Administrationsgränssnittet kunde inte läsas in. Kontrollera att värden tillhandahåller statiska webbtillgångar.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Tillbaka till webbplatsen",
+            [IdentityNexusStrings.Shell.SignOut] = "Logga ut",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Den sidan finns inte här",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Länken matchar ingen sida i IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Tillbaka till översikten",
+
+            [IdentityNexusStrings.Common.Close] = "Stäng",
+            [IdentityNexusStrings.Common.Cancel] = "Avbryt",
+            [IdentityNexusStrings.Common.Create] = "Skapa",
+            [IdentityNexusStrings.Common.Save] = "Spara",
+            [IdentityNexusStrings.Common.Delete] = "Ta bort",
+            [IdentityNexusStrings.Common.Name] = "Namn",
+            [IdentityNexusStrings.Common.Claims] = "Anspråk",
+            [IdentityNexusStrings.Common.Type] = "Typ",
+            [IdentityNexusStrings.Common.Value] = "Värde",
+            [IdentityNexusStrings.Common.ChooseType] = "Välj en typ",
+            [IdentityNexusStrings.Common.Custom] = "Anpassad",
+            [IdentityNexusStrings.Common.CustomType] = "Anpassad typ",
+            [IdentityNexusStrings.Common.AddClaim] = "Lägg till anspråk",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Ta bort anspråk",
+            [IdentityNexusStrings.Common.PreviousPage] = "Föregående sida",
+            [IdentityNexusStrings.Common.NextPage] = "Nästa sida",
+            [IdentityNexusStrings.Common.Page] = "Sida {0} av {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Konton och roller i det här programmets Identity-arkiv.",
+            [IdentityNexusStrings.Overview.Loading] = "Läser in…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Låst",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "E-post inte bekräftad",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} konto",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} konton",
+            [IdentityNexusStrings.Users.New] = "Ny användare",
+            [IdentityNexusStrings.Users.Search] = "Sök namn, e-post eller telefon",
+            [IdentityNexusStrings.Users.AllRoles] = "Alla roller",
+            [IdentityNexusStrings.Users.LockedOut] = "Låst",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Inte bekräftad",
+            [IdentityNexusStrings.Users.NoneTitle] = "Inga användare matchar",
+            [IdentityNexusStrings.Users.NoneBody] = "Prova en annan sökning eller skapa det första kontot.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Användare",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Roller",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Status",
+            [IdentityNexusStrings.Users.Locked] = "Låst",
+            [IdentityNexusStrings.Users.Active] = "Aktiv",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} roll",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} roller",
+            [IdentityNexusStrings.Roles.New] = "Ny roll",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Inga roller ännu",
+            [IdentityNexusStrings.Roles.NoneBody] = "Skapa en och tilldela den från en användares flik Åtkomst.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Roll",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Anspråk",
+
+            [IdentityNexusStrings.User.New] = "Ny användare",
+            [IdentityNexusStrings.User.Untitled] = "Användare",
+            [IdentityNexusStrings.User.Profile] = "Profil",
+            [IdentityNexusStrings.User.Access] = "Åtkomst",
+            [IdentityNexusStrings.User.Security] = "Säkerhet",
+            [IdentityNexusStrings.User.UserName] = "Användarnamn",
+            [IdentityNexusStrings.User.Email] = "E-post",
+            [IdentityNexusStrings.User.EmailConfirmed] = "E-post bekräftad",
+            [IdentityNexusStrings.User.Phone] = "Telefon",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telefon bekräftad",
+            [IdentityNexusStrings.User.Password] = "Lösenord",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Bekräfta lösenord",
+            [IdentityNexusStrings.User.NoRoles] = "Inga roller ännu. Skapa en på sidan Roller och kom sedan tillbaka.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Utelåsning aktiverad",
+            [IdentityNexusStrings.User.LockedOutNow] = "Utelåst nu",
+            [IdentityNexusStrings.User.UntilUtc] = "Till (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Lämna tiden tom om kontot ska förbli låst.",
+            [IdentityNexusStrings.User.TwoFactor] = "Tvåfaktorsautentisering",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} misslyckat inloggningsförsök. När utelåsningen tas bort nollställs räknaren.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} misslyckade inloggningsförsök. När utelåsningen tas bort nollställs räknaren.",
+            [IdentityNexusStrings.User.NoClaims] = "Inga anspråk på det här kontot.",
+            [IdentityNexusStrings.User.NewPassword] = "Nytt lösenord",
+            [IdentityNexusStrings.User.SetPassword] = "Ange lösenord",
+            [IdentityNexusStrings.User.ExternalLogins] = "Externa inloggningar",
+            [IdentityNexusStrings.User.NoLogins] = "Inga kopplade.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Ta bort inloggning",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Återställ autentiserare",
+            [IdentityNexusStrings.User.Delete] = "Ta bort användare",
+            [IdentityNexusStrings.User.ClaimRequired] = "Ange en anspråkstyp och ett värde.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Det anspråket finns redan på kontot.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Lösenorden matchar inte.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Lösenordet har uppdaterats.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Ta bort inloggning",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Ta bort inloggningen {0} från det här kontot?",
+            [IdentityNexusStrings.User.Remove] = "Ta bort",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Återställ autentiserare",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Det här stänger av tvåfaktorsautentisering och rensar autentiserarens nyckel.",
+            [IdentityNexusStrings.User.Reset] = "Återställ",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Autentiseraren har återställts.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Ta bort användare",
+            [IdentityNexusStrings.User.DeleteBody] = "Ta bort {0}? Det går inte att ångra.",
+
+            [IdentityNexusStrings.Role.New] = "Ny roll",
+            [IdentityNexusStrings.Role.Details] = "Information",
+            [IdentityNexusStrings.Role.NoClaims] = "Inga anspråk på den här rollen.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Ange en anspråkstyp och ett värde.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Det anspråket finns redan på rollen.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Ta bort roll",
+            [IdentityNexusStrings.Role.DeleteBody] = "Ta bort {0}? Användarna behåller sina konton, men de förlorar den här rollen.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Den användaren finns inte längre.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Ett användarnamn krävs.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "En e-postadress krävs.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Ett lösenord krävs.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Ett användarnamn och en e-postadress krävs.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Användaren skapades, men en efterföljande ändring misslyckades. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Användaren skapades men kunde inte läsas in.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Du kan inte låsa kontot som du är inloggad med.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Du kan inte ta bort kontot som du är inloggad med.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Kontrollera användaren och försök igen.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "En eller flera roller finns inte.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Den rollen finns inte längre.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Ett rollnamn krävs.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Rollnamn är begränsade till 256 tecken.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Rollen sparades men kunde inte läsas in.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Det gick inte att läsa in översikten.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Det gick inte att söka efter användare.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Det gick inte att läsa in användaren.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Det gick inte att skapa användaren.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Det gick inte att uppdatera användaren.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Det gick inte att ange lösenordet.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Det gick inte att ta bort den externa inloggningen.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Det gick inte att återställa autentiseraren.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Det gick inte att ta bort användaren.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Det gick inte att lista roller.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Det gick inte att läsa in rollen.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Det gick inte att spara rollen.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Det gick inte att ta bort rollen.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: kunde inte sparas.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Den posten finns inte längre.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Du får inte göra det.",
+            [IdentityNexusStrings.Errors.Conflict] = "Det krockar med något som redan finns.",
+            [IdentityNexusStrings.Errors.Invalid] = "Några av de angivna värdena var inte giltiga.",
+            [IdentityNexusStrings.Errors.Generic] = "Något gick fel. Försök igen.",
+        };
+
+        return text;
+    }
+}

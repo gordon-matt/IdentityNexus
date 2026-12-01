@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Hindi text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackHi : ILanguagePack
+{
+    /// <summary>The Hindi strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "hi";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "पहचान",
+            [IdentityNexusStrings.Nav.Overview] = "सारांश",
+            [IdentityNexusStrings.Nav.Users] = "उपयोगकर्ता",
+            [IdentityNexusStrings.Nav.Roles] = "भूमिकाएँ",
+
+            [IdentityNexusStrings.Shell.Loading] = "लोड हो रहा है",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "प्रबंधन इंटरफ़ेस लोड नहीं हो सका. जाँचें कि होस्ट स्थिर वेब संपत्तियाँ प्रस्तुत करता है.",
+            [IdentityNexusStrings.Shell.BackToSite] = "साइट पर वापस जाएँ",
+            [IdentityNexusStrings.Shell.SignOut] = "साइन आउट",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "वह पृष्ठ यहाँ नहीं है",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "लिंक IdentityNexus के किसी पृष्ठ से मेल नहीं खाता.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "सारांश पर वापस जाएँ",
+
+            [IdentityNexusStrings.Common.Close] = "बंद करें",
+            [IdentityNexusStrings.Common.Cancel] = "रद्द करें",
+            [IdentityNexusStrings.Common.Create] = "बनाएँ",
+            [IdentityNexusStrings.Common.Save] = "सहेजें",
+            [IdentityNexusStrings.Common.Delete] = "हटाएँ",
+            [IdentityNexusStrings.Common.Name] = "नाम",
+            [IdentityNexusStrings.Common.Claims] = "दावे",
+            [IdentityNexusStrings.Common.Type] = "प्रकार",
+            [IdentityNexusStrings.Common.Value] = "मान",
+            [IdentityNexusStrings.Common.ChooseType] = "एक प्रकार चुनें",
+            [IdentityNexusStrings.Common.Custom] = "कस्टम",
+            [IdentityNexusStrings.Common.CustomType] = "कस्टम प्रकार",
+            [IdentityNexusStrings.Common.AddClaim] = "दावा जोड़ें",
+            [IdentityNexusStrings.Common.RemoveClaim] = "दावा हटाएँ",
+            [IdentityNexusStrings.Common.PreviousPage] = "पिछला पृष्ठ",
+            [IdentityNexusStrings.Common.NextPage] = "अगला पृष्ठ",
+            [IdentityNexusStrings.Common.Page] = "पृष्ठ {0} / {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "इस अनुप्रयोग के Identity संग्रह में खाते और भूमिकाएँ.",
+            [IdentityNexusStrings.Overview.Loading] = "लोड हो रहा है…",
+            [IdentityNexusStrings.Overview.LockedOut] = "लॉक",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "ईमेल की पुष्टि नहीं हुई",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} खाता",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} खाते",
+            [IdentityNexusStrings.Users.New] = "नया उपयोगकर्ता",
+            [IdentityNexusStrings.Users.Search] = "नाम, ईमेल या फ़ोन खोजें",
+            [IdentityNexusStrings.Users.AllRoles] = "सभी भूमिकाएँ",
+            [IdentityNexusStrings.Users.LockedOut] = "लॉक",
+            [IdentityNexusStrings.Users.Unconfirmed] = "अपुष्ट",
+            [IdentityNexusStrings.Users.NoneTitle] = "कोई उपयोगकर्ता मेल नहीं खाता",
+            [IdentityNexusStrings.Users.NoneBody] = "कोई दूसरी खोज आज़माएँ, या पहला खाता बनाएँ.",
+            [IdentityNexusStrings.Users.ColumnUser] = "उपयोगकर्ता",
+            [IdentityNexusStrings.Users.ColumnRoles] = "भूमिकाएँ",
+            [IdentityNexusStrings.Users.ColumnStatus] = "स्थिति",
+            [IdentityNexusStrings.Users.Locked] = "लॉक",
+            [IdentityNexusStrings.Users.Active] = "सक्रिय",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} भूमिका",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} भूमिकाएँ",
+            [IdentityNexusStrings.Roles.New] = "नई भूमिका",
+            [IdentityNexusStrings.Roles.NoneTitle] = "अभी कोई भूमिका नहीं",
+            [IdentityNexusStrings.Roles.NoneBody] = "एक भूमिका बनाएँ, फिर उपयोगकर्ता के पहुँच टैब से उसे असाइन करें.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "भूमिका",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "दावे",
+
+            [IdentityNexusStrings.User.New] = "नया उपयोगकर्ता",
+            [IdentityNexusStrings.User.Untitled] = "उपयोगकर्ता",
+            [IdentityNexusStrings.User.Profile] = "प्रोफ़ाइल",
+            [IdentityNexusStrings.User.Access] = "पहुँच",
+            [IdentityNexusStrings.User.Security] = "सुरक्षा",
+            [IdentityNexusStrings.User.UserName] = "उपयोगकर्ता नाम",
+            [IdentityNexusStrings.User.Email] = "ईमेल",
+            [IdentityNexusStrings.User.EmailConfirmed] = "ईमेल की पुष्टि हो गई",
+            [IdentityNexusStrings.User.Phone] = "फ़ोन",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "फ़ोन की पुष्टि हो गई",
+            [IdentityNexusStrings.User.Password] = "पासवर्ड",
+            [IdentityNexusStrings.User.ConfirmPassword] = "पासवर्ड की पुष्टि करें",
+            [IdentityNexusStrings.User.NoRoles] = "अभी कोई भूमिका नहीं. भूमिकाएँ पृष्ठ से एक बनाएँ, फिर वापस आएँ.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "लॉकआउट सक्षम",
+            [IdentityNexusStrings.User.LockedOutNow] = "अभी लॉक है",
+            [IdentityNexusStrings.User.UntilUtc] = "तक (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "खाते को लॉक रखने के लिए समय खाली छोड़ें.",
+            [IdentityNexusStrings.User.TwoFactor] = "दो-कारक प्रमाणीकरण",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} असफल साइन-इन प्रयास. लॉकआउट हटाने से गिनती रीसेट होती है.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} असफल साइन-इन प्रयास. लॉकआउट हटाने से गिनती रीसेट होती है.",
+            [IdentityNexusStrings.User.NoClaims] = "इस खाते पर कोई दावा नहीं है.",
+            [IdentityNexusStrings.User.NewPassword] = "नया पासवर्ड",
+            [IdentityNexusStrings.User.SetPassword] = "पासवर्ड सेट करें",
+            [IdentityNexusStrings.User.ExternalLogins] = "बाहरी साइन-इन",
+            [IdentityNexusStrings.User.NoLogins] = "कोई लिंक नहीं.",
+            [IdentityNexusStrings.User.RemoveLogin] = "साइन-इन हटाएँ",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "प्रमाणक रीसेट करें",
+            [IdentityNexusStrings.User.Delete] = "उपयोगकर्ता हटाएँ",
+            [IdentityNexusStrings.User.ClaimRequired] = "दावे का प्रकार और एक मान दर्ज करें.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "वह दावा खाते पर पहले से है.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "पासवर्ड मेल नहीं खाते.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "पासवर्ड अपडेट हो गया.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "साइन-इन हटाएँ",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "इस खाते से {0} साइन-इन हटाएँ?",
+            [IdentityNexusStrings.User.Remove] = "हटाएँ",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "प्रमाणक रीसेट करें",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "इससे दो-कारक प्रमाणीकरण बंद होता है और प्रमाणक कुंजी मिटती है.",
+            [IdentityNexusStrings.User.Reset] = "रीसेट",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "प्रमाणक रीसेट हो गया.",
+            [IdentityNexusStrings.User.DeleteTitle] = "उपयोगकर्ता हटाएँ",
+            [IdentityNexusStrings.User.DeleteBody] = "{0} को हटाएँ? इसे पूर्ववत नहीं किया जा सकता.",
+
+            [IdentityNexusStrings.Role.New] = "नई भूमिका",
+            [IdentityNexusStrings.Role.Details] = "विवरण",
+            [IdentityNexusStrings.Role.NoClaims] = "इस भूमिका पर कोई दावा नहीं है.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "दावे का प्रकार और एक मान दर्ज करें.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "वह दावा भूमिका पर पहले से है.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "भूमिका हटाएँ",
+            [IdentityNexusStrings.Role.DeleteBody] = "{0} को हटाएँ? उपयोगकर्ता अपने खाते रखते हैं, लेकिन यह भूमिका खो देते हैं.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "वह उपयोगकर्ता अब मौजूद नहीं है.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "उपयोगकर्ता नाम आवश्यक है.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "ईमेल पता आवश्यक है.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "पासवर्ड आवश्यक है.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "उपयोगकर्ता नाम और ईमेल पता आवश्यक हैं.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "उपयोगकर्ता बन गया, लेकिन बाद का एक परिवर्तन विफल रहा. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "उपयोगकर्ता बन गया लेकिन लोड नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "आप उस खाते को लॉक नहीं कर सकते जिससे आप साइन इन हैं.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "आप उस खाते को हटा नहीं सकते जिससे आप साइन इन हैं.",
+            [IdentityNexusStrings.Errors.CheckUser] = "उपयोगकर्ता जाँचें और फिर कोशिश करें.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "एक या अधिक भूमिकाएँ मौजूद नहीं हैं.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "वह भूमिका अब मौजूद नहीं है.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "भूमिका का नाम आवश्यक है.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "भूमिका के नाम 256 वर्णों तक सीमित हैं.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "भूमिका सहेजी गई लेकिन लोड नहीं हो सकी.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "सारांश लोड नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "उपयोगकर्ता खोजे नहीं जा सके.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "उपयोगकर्ता लोड नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "उपयोगकर्ता नहीं बनाया जा सका.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "उपयोगकर्ता अपडेट नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "पासवर्ड सेट नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "बाहरी साइन-इन नहीं हटाया जा सका.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "प्रमाणक रीसेट नहीं हो सका.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "उपयोगकर्ता नहीं हटाया जा सका.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "भूमिकाएँ सूचीबद्ध नहीं हो सकीं.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "भूमिका लोड नहीं हो सकी.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "भूमिका सहेजी नहीं जा सकी.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "भूमिका हटाई नहीं जा सकी.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: सहेजा नहीं जा सका.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "वह रिकॉर्ड अब मौजूद नहीं है.",
+            [IdentityNexusStrings.Errors.Forbidden] = "आपको ऐसा करने की अनुमति नहीं है.",
+            [IdentityNexusStrings.Errors.Conflict] = "यह किसी ऐसी चीज़ से टकराता है जो पहले से मौजूद है.",
+            [IdentityNexusStrings.Errors.Invalid] = "दिए गए कुछ मान मान्य नहीं थे.",
+            [IdentityNexusStrings.Errors.Generic] = "कुछ गलत हो गया. कृपया फिर कोशिश करें.",
+        };
+
+        return text;
+    }
+}

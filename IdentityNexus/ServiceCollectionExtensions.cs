@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Heroicsoft.NetForge.Abstractions.Auth;
 using Heroicsoft.NetForge.Components;
 using IdentityNexus.Services.Tenancy;
+using Localize.Components;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace IdentityNexus;
@@ -34,6 +35,7 @@ public static class ServiceCollectionExtensions
             services.TryAddSingleton<IAuthProviderService>(new AuthProviderService(AuthProvider.Identity, null));
             services.AddNetForgeComponents();
             services.AddNetForgeMenuContributor<IdentityNexusMenuContributor>();
+            services.AddLocalizeLanguageSwitch();
             services.AddIdentityNexusServices<TUser, TRole>(configure);
             return services;
         }

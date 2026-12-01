@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Portuguese (Portugal) text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackPtPT : ILanguagePack
+{
+    /// <summary>The Portuguese (Portugal) strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "pt-PT";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Identidade",
+            [IdentityNexusStrings.Nav.Overview] = "Visão geral",
+            [IdentityNexusStrings.Nav.Users] = "Utilizadores",
+            [IdentityNexusStrings.Nav.Roles] = "Funções",
+
+            [IdentityNexusStrings.Shell.Loading] = "Carregando",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "A interface de gerenciamento não pôde ser carregada. Verifique se o host serve os ativos web estáticos.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Voltar ao site",
+            [IdentityNexusStrings.Shell.SignOut] = "Sair",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Essa página não está aqui",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "O link não corresponde a uma página do IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Voltar à visão geral",
+
+            [IdentityNexusStrings.Common.Close] = "Fechar",
+            [IdentityNexusStrings.Common.Cancel] = "Cancelar",
+            [IdentityNexusStrings.Common.Create] = "Criar",
+            [IdentityNexusStrings.Common.Save] = "Guardar",
+            [IdentityNexusStrings.Common.Delete] = "Eliminar",
+            [IdentityNexusStrings.Common.Name] = "Nome",
+            [IdentityNexusStrings.Common.Claims] = "Declarações",
+            [IdentityNexusStrings.Common.Type] = "Tipo",
+            [IdentityNexusStrings.Common.Value] = "Valor",
+            [IdentityNexusStrings.Common.ChooseType] = "Escolher um tipo",
+            [IdentityNexusStrings.Common.Custom] = "Personalizado",
+            [IdentityNexusStrings.Common.CustomType] = "Tipo personalizado",
+            [IdentityNexusStrings.Common.AddClaim] = "Adicionar declaração",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Remover declaração",
+            [IdentityNexusStrings.Common.PreviousPage] = "Página anterior",
+            [IdentityNexusStrings.Common.NextPage] = "Próxima página",
+            [IdentityNexusStrings.Common.Page] = "Página {0} de {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Contas e funções no repositório de Identity deste aplicação.",
+            [IdentityNexusStrings.Overview.Loading] = "Carregando…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Bloqueado",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "Correio eletrónico não confirmado",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} conta",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} contas",
+            [IdentityNexusStrings.Users.New] = "Novo utilizador",
+            [IdentityNexusStrings.Users.Search] = "Pesquisar nome, correio eletrónico ou telefone",
+            [IdentityNexusStrings.Users.AllRoles] = "Todas as funções",
+            [IdentityNexusStrings.Users.LockedOut] = "Bloqueado",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Não confirmado",
+            [IdentityNexusStrings.Users.NoneTitle] = "Nenhum utilizador corresponde",
+            [IdentityNexusStrings.Users.NoneBody] = "Tente outra pesquisa ou crie a primeira conta.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Utilizador",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Funções",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Status",
+            [IdentityNexusStrings.Users.Locked] = "Bloqueado",
+            [IdentityNexusStrings.Users.Active] = "Ativo",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} função",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} funções",
+            [IdentityNexusStrings.Roles.New] = "Nova função",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Ainda não há funções",
+            [IdentityNexusStrings.Roles.NoneBody] = "Crie uma e atribua-a na guia Acesso de um utilizador.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Função",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Declarações",
+
+            [IdentityNexusStrings.User.New] = "Novo utilizador",
+            [IdentityNexusStrings.User.Untitled] = "Utilizador",
+            [IdentityNexusStrings.User.Profile] = "Perfil",
+            [IdentityNexusStrings.User.Access] = "Acesso",
+            [IdentityNexusStrings.User.Security] = "Segurança",
+            [IdentityNexusStrings.User.UserName] = "Nome de utilizador",
+            [IdentityNexusStrings.User.Email] = "Correio eletrónico",
+            [IdentityNexusStrings.User.EmailConfirmed] = "Correio eletrónico confirmado",
+            [IdentityNexusStrings.User.Phone] = "Telemóvel",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telemóvel confirmado",
+            [IdentityNexusStrings.User.Password] = "Palavra-passe",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Confirmar palavra-passe",
+            [IdentityNexusStrings.User.NoRoles] = "Ainda não há funções. Crie uma na página Funções e volte.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Bloqueio habilitado",
+            [IdentityNexusStrings.User.LockedOutNow] = "Bloqueado agora",
+            [IdentityNexusStrings.User.UntilUtc] = "Até (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Deixe o horário em branco para manter a conta bloqueada.",
+            [IdentityNexusStrings.User.TwoFactor] = "Autenticação de dois fatores",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} tentativa de entrada com falha. Limpar o bloqueio zera a contagem.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} tentativas de entrada com falha. Limpar o bloqueio zera a contagem.",
+            [IdentityNexusStrings.User.NoClaims] = "Nenhuma declaração nesta conta.",
+            [IdentityNexusStrings.User.NewPassword] = "Nova palavra-passe",
+            [IdentityNexusStrings.User.SetPassword] = "Definir palavra-passe",
+            [IdentityNexusStrings.User.ExternalLogins] = "Logons externos",
+            [IdentityNexusStrings.User.NoLogins] = "Nenhum vinculado.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Remover logon",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Redefinir autenticador",
+            [IdentityNexusStrings.User.Delete] = "Eliminar utilizador",
+            [IdentityNexusStrings.User.ClaimRequired] = "Informe um tipo de declaração e um valor.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "Essa declaração já está na conta.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "As palavras-passe não coincidem.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Palavra-passe atualizada.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Remover logon",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Remover o logon de {0} desta conta?",
+            [IdentityNexusStrings.User.Remove] = "Remover",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Redefinir autenticador",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Isso desativa a autenticação de dois fatores e limpa a chave do autenticador.",
+            [IdentityNexusStrings.User.Reset] = "Redefinir",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Autenticador redefinido.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Eliminar utilizador",
+            [IdentityNexusStrings.User.DeleteBody] = "Eliminar {0}? Isso não pode ser desfeito.",
+
+            [IdentityNexusStrings.Role.New] = "Nova função",
+            [IdentityNexusStrings.Role.Details] = "Detalhes",
+            [IdentityNexusStrings.Role.NoClaims] = "Nenhuma declaração nesta função.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Informe um tipo de declaração e um valor.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "Essa declaração já está na função.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Eliminar função",
+            [IdentityNexusStrings.Role.DeleteBody] = "Eliminar {0}? Os utilizadores mantêm as contas, mas perdem esta função.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Esse utilizador não existe mais.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Um nome de utilizador é obrigatório.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Um endereço de correio eletrónico é obrigatório.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Uma palavra-passe é obrigatória.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Um nome de utilizador e um endereço de correio eletrónico são obrigatórios.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "O utilizador foi criado, mas uma alteração seguinte falhou. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "O utilizador foi criado, mas não pôde ser carregado.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Não pode bloquear a conta com a qual está conectado.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Não pode eliminar a conta com a qual está conectado.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Verifique o utilizador e tente novamente.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Uma ou mais funções não existem.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Essa função não existe mais.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Um nome de função é obrigatório.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Os nomes de função são limitados a 256 caracteres.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "A função foi salva, mas não pôde ser carregada.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Não foi possível carregar a visão geral.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Não foi possível pesquisar utilizadores.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Não foi possível carregar o utilizador.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Não foi possível criar o utilizador.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Não foi possível atualizar o utilizador.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Não foi possível definir a palavra-passe.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Não foi possível remover o logon externo.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Não foi possível redefinir o autenticador.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Não foi possível eliminar o utilizador.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Não foi possível listar as funções.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Não foi possível carregar a função.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Não foi possível guardar a função.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Não foi possível eliminar a função.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: não foi possível guardar.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Esse registro não existe mais.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Não tem permissão para fazer isso.",
+            [IdentityNexusStrings.Errors.Conflict] = "Isso entra em conflito com algo que já existe.",
+            [IdentityNexusStrings.Errors.Invalid] = "Alguns dos valores fornecidos não eram válidos.",
+            [IdentityNexusStrings.Errors.Generic] = "Algo deu errado. Tente novamente.",
+        };
+
+        return text;
+    }
+}

@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Chinese (Traditional) text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackZhHant : ILanguagePack
+{
+    /// <summary>The Chinese (Traditional) strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "zh-Hant";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "識別",
+            [IdentityNexusStrings.Nav.Overview] = "概覽",
+            [IdentityNexusStrings.Nav.Users] = "使用者",
+            [IdentityNexusStrings.Nav.Roles] = "角色",
+
+            [IdentityNexusStrings.Shell.Loading] = "正在載入",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "無法載入管理介面。請檢查主機是否提供靜態 Web 資產。",
+            [IdentityNexusStrings.Shell.BackToSite] = "返回站台",
+            [IdentityNexusStrings.Shell.SignOut] = "登出",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "該頁面不在這裡",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "此連結與 IdentityNexus 中的頁面不相符。",
+            [IdentityNexusStrings.Shell.BackToOverview] = "返回概覽",
+
+            [IdentityNexusStrings.Common.Close] = "關閉",
+            [IdentityNexusStrings.Common.Cancel] = "取消",
+            [IdentityNexusStrings.Common.Create] = "建立",
+            [IdentityNexusStrings.Common.Save] = "儲存",
+            [IdentityNexusStrings.Common.Delete] = "刪除",
+            [IdentityNexusStrings.Common.Name] = "名稱",
+            [IdentityNexusStrings.Common.Claims] = "宣告",
+            [IdentityNexusStrings.Common.Type] = "類型",
+            [IdentityNexusStrings.Common.Value] = "值",
+            [IdentityNexusStrings.Common.ChooseType] = "選擇類型",
+            [IdentityNexusStrings.Common.Custom] = "自訂",
+            [IdentityNexusStrings.Common.CustomType] = "自訂類型",
+            [IdentityNexusStrings.Common.AddClaim] = "新增宣告",
+            [IdentityNexusStrings.Common.RemoveClaim] = "移除宣告",
+            [IdentityNexusStrings.Common.PreviousPage] = "上一頁",
+            [IdentityNexusStrings.Common.NextPage] = "下一頁",
+            [IdentityNexusStrings.Common.Page] = "第 {0} 頁，共 {1} 頁",
+
+            [IdentityNexusStrings.Overview.Intro] = "此應用程式 Identity 儲存區中的帳戶和角色。",
+            [IdentityNexusStrings.Overview.Loading] = "正在載入…",
+            [IdentityNexusStrings.Overview.LockedOut] = "已鎖定",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "電子郵件未確認",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} 個帳戶",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} 個帳戶",
+            [IdentityNexusStrings.Users.New] = "新增使用者",
+            [IdentityNexusStrings.Users.Search] = "搜尋姓名、電子郵件或電話",
+            [IdentityNexusStrings.Users.AllRoles] = "所有角色",
+            [IdentityNexusStrings.Users.LockedOut] = "已鎖定",
+            [IdentityNexusStrings.Users.Unconfirmed] = "未確認",
+            [IdentityNexusStrings.Users.NoneTitle] = "沒有相符的使用者",
+            [IdentityNexusStrings.Users.NoneBody] = "請嘗試其他搜尋，或建立第一個帳戶。",
+            [IdentityNexusStrings.Users.ColumnUser] = "使用者",
+            [IdentityNexusStrings.Users.ColumnRoles] = "角色",
+            [IdentityNexusStrings.Users.ColumnStatus] = "狀態",
+            [IdentityNexusStrings.Users.Locked] = "已鎖定",
+            [IdentityNexusStrings.Users.Active] = "使用中",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} 個角色",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} 個角色",
+            [IdentityNexusStrings.Roles.New] = "新增角色",
+            [IdentityNexusStrings.Roles.NoneTitle] = "還沒有角色",
+            [IdentityNexusStrings.Roles.NoneBody] = "建立一個角色，然後從使用者的「存取」索引標籤進行指派。",
+            [IdentityNexusStrings.Roles.ColumnRole] = "角色",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "宣告",
+
+            [IdentityNexusStrings.User.New] = "新增使用者",
+            [IdentityNexusStrings.User.Untitled] = "使用者",
+            [IdentityNexusStrings.User.Profile] = "個人資料",
+            [IdentityNexusStrings.User.Access] = "存取",
+            [IdentityNexusStrings.User.Security] = "安全性",
+            [IdentityNexusStrings.User.UserName] = "使用者名稱",
+            [IdentityNexusStrings.User.Email] = "電子郵件",
+            [IdentityNexusStrings.User.EmailConfirmed] = "電子郵件已確認",
+            [IdentityNexusStrings.User.Phone] = "電話",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "電話已確認",
+            [IdentityNexusStrings.User.Password] = "密碼",
+            [IdentityNexusStrings.User.ConfirmPassword] = "確認密碼",
+            [IdentityNexusStrings.User.NoRoles] = "還沒有角色。請在「角色」頁建立一個，然後返回。",
+            [IdentityNexusStrings.User.LockoutEnabled] = "已啟用鎖定",
+            [IdentityNexusStrings.User.LockedOutNow] = "目前已鎖定",
+            [IdentityNexusStrings.User.UntilUtc] = "直到 (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "將時間留空可保持帳戶鎖定。",
+            [IdentityNexusStrings.User.TwoFactor] = "雙重驗證",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} 次登入失敗。清除鎖定會重設計數。",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} 次登入失敗。清除鎖定會重設計數。",
+            [IdentityNexusStrings.User.NoClaims] = "此帳戶沒有宣告。",
+            [IdentityNexusStrings.User.NewPassword] = "新密碼",
+            [IdentityNexusStrings.User.SetPassword] = "設定密碼",
+            [IdentityNexusStrings.User.ExternalLogins] = "外部登入",
+            [IdentityNexusStrings.User.NoLogins] = "未關聯。",
+            [IdentityNexusStrings.User.RemoveLogin] = "移除登入",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "重設驗證器",
+            [IdentityNexusStrings.User.Delete] = "刪除使用者",
+            [IdentityNexusStrings.User.ClaimRequired] = "請輸入宣告類型和值。",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "該宣告已在帳戶上。",
+            [IdentityNexusStrings.User.PasswordMismatch] = "密碼不相符。",
+            [IdentityNexusStrings.User.PasswordUpdated] = "密碼已更新。",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "移除登入",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "從此帳戶移除 {0} 登入?",
+            [IdentityNexusStrings.User.Remove] = "移除",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "重設驗證器",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "這會關閉雙重驗證並清除驗證器金鑰。",
+            [IdentityNexusStrings.User.Reset] = "重設",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "驗證器已重設。",
+            [IdentityNexusStrings.User.DeleteTitle] = "刪除使用者",
+            [IdentityNexusStrings.User.DeleteBody] = "刪除 {0}? 此操作無法復原。",
+
+            [IdentityNexusStrings.Role.New] = "新增角色",
+            [IdentityNexusStrings.Role.Details] = "詳細資料",
+            [IdentityNexusStrings.Role.NoClaims] = "此角色沒有宣告。",
+            [IdentityNexusStrings.Role.ClaimRequired] = "請輸入宣告類型和值。",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "該宣告已在角色上。",
+            [IdentityNexusStrings.Role.DeleteTitle] = "刪除角色",
+            [IdentityNexusStrings.Role.DeleteBody] = "刪除 {0}? 使用者會保留帳戶，但會失去此角色。",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "該使用者已不存在。",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "必須填寫使用者名稱。",
+            [IdentityNexusStrings.Errors.EmailRequired] = "必須填寫電子郵件地址。",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "必須填寫密碼。",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "必須填寫使用者名稱和電子郵件地址。",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "使用者已建立，但後續變更失敗。{0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "使用者已建立，但無法載入。",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "不能鎖定目前登入所用的帳戶。",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "不能刪除目前登入所用的帳戶。",
+            [IdentityNexusStrings.Errors.CheckUser] = "請檢查該使用者，然後重試。",
+            [IdentityNexusStrings.Errors.RolesMissing] = "一個或多個角色不存在。",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "該角色已不存在。",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "必須填寫角色名稱。",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "角色名稱最多 256 個字元。",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "角色已儲存，但無法載入。",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "無法載入概覽。",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "無法搜尋使用者。",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "無法載入使用者。",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "無法建立使用者。",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "無法更新使用者。",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "無法設定密碼。",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "無法移除外部登入。",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "無法重設驗證器。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "無法刪除使用者。",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "無法列出角色。",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "無法載入角色。",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "無法儲存角色。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "無法刪除角色。",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}：無法儲存。",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "該記錄已不存在。",
+            [IdentityNexusStrings.Errors.Forbidden] = "不允許執行該操作。",
+            [IdentityNexusStrings.Errors.Conflict] = "這與已存在的內容衝突。",
+            [IdentityNexusStrings.Errors.Invalid] = "提供的某些值無效。",
+            [IdentityNexusStrings.Errors.Generic] = "發生問題。請重試。",
+        };
+
+        return text;
+    }
+}

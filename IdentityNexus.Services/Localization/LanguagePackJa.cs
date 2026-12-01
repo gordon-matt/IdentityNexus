@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Japanese text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackJa : ILanguagePack
+{
+    /// <summary>The Japanese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ja";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "ID",
+            [IdentityNexusStrings.Nav.Overview] = "概要",
+            [IdentityNexusStrings.Nav.Users] = "ユーザー",
+            [IdentityNexusStrings.Nav.Roles] = "ロール",
+
+            [IdentityNexusStrings.Shell.Loading] = "読み込み中",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "管理画面を読み込めませんでした。ホストが静的 Web 資産を配信しているか確認してください。",
+            [IdentityNexusStrings.Shell.BackToSite] = "サイトに戻る",
+            [IdentityNexusStrings.Shell.SignOut] = "サインアウト",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "そのページはここにありません",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "リンクが IdentityNexus のページと一致しません。",
+            [IdentityNexusStrings.Shell.BackToOverview] = "概要に戻る",
+
+            [IdentityNexusStrings.Common.Close] = "閉じる",
+            [IdentityNexusStrings.Common.Cancel] = "キャンセル",
+            [IdentityNexusStrings.Common.Create] = "作成",
+            [IdentityNexusStrings.Common.Save] = "保存",
+            [IdentityNexusStrings.Common.Delete] = "削除",
+            [IdentityNexusStrings.Common.Name] = "名前",
+            [IdentityNexusStrings.Common.Claims] = "クレーム",
+            [IdentityNexusStrings.Common.Type] = "種類",
+            [IdentityNexusStrings.Common.Value] = "値",
+            [IdentityNexusStrings.Common.ChooseType] = "種類を選択",
+            [IdentityNexusStrings.Common.Custom] = "カスタム",
+            [IdentityNexusStrings.Common.CustomType] = "カスタムの種類",
+            [IdentityNexusStrings.Common.AddClaim] = "クレームを追加",
+            [IdentityNexusStrings.Common.RemoveClaim] = "クレームを削除",
+            [IdentityNexusStrings.Common.PreviousPage] = "前のページ",
+            [IdentityNexusStrings.Common.NextPage] = "次のページ",
+            [IdentityNexusStrings.Common.Page] = "{1} ページ中 {0} ページ",
+
+            [IdentityNexusStrings.Overview.Intro] = "このアプリケーションの Identity ストアにあるアカウントとロールです。",
+            [IdentityNexusStrings.Overview.Loading] = "読み込み中…",
+            [IdentityNexusStrings.Overview.LockedOut] = "ロック中",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "メール未確認",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} 件のアカウント",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} 件のアカウント",
+            [IdentityNexusStrings.Users.New] = "新しいユーザー",
+            [IdentityNexusStrings.Users.Search] = "名前、メール、または電話番号を検索",
+            [IdentityNexusStrings.Users.AllRoles] = "すべてのロール",
+            [IdentityNexusStrings.Users.LockedOut] = "ロック中",
+            [IdentityNexusStrings.Users.Unconfirmed] = "未確認",
+            [IdentityNexusStrings.Users.NoneTitle] = "一致するユーザーはありません",
+            [IdentityNexusStrings.Users.NoneBody] = "別の検索を試すか、最初のアカウントを作成してください。",
+            [IdentityNexusStrings.Users.ColumnUser] = "ユーザー",
+            [IdentityNexusStrings.Users.ColumnRoles] = "ロール",
+            [IdentityNexusStrings.Users.ColumnStatus] = "状態",
+            [IdentityNexusStrings.Users.Locked] = "ロック中",
+            [IdentityNexusStrings.Users.Active] = "有効",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} 件のロール",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} 件のロール",
+            [IdentityNexusStrings.Roles.New] = "新しいロール",
+            [IdentityNexusStrings.Roles.NoneTitle] = "ロールはまだありません",
+            [IdentityNexusStrings.Roles.NoneBody] = "ロールを作成し、ユーザーのアクセス タブから割り当ててください。",
+            [IdentityNexusStrings.Roles.ColumnRole] = "ロール",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "クレーム",
+
+            [IdentityNexusStrings.User.New] = "新しいユーザー",
+            [IdentityNexusStrings.User.Untitled] = "ユーザー",
+            [IdentityNexusStrings.User.Profile] = "プロファイル",
+            [IdentityNexusStrings.User.Access] = "アクセス",
+            [IdentityNexusStrings.User.Security] = "セキュリティ",
+            [IdentityNexusStrings.User.UserName] = "ユーザー名",
+            [IdentityNexusStrings.User.Email] = "メール",
+            [IdentityNexusStrings.User.EmailConfirmed] = "メール確認済み",
+            [IdentityNexusStrings.User.Phone] = "電話",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "電話確認済み",
+            [IdentityNexusStrings.User.Password] = "パスワード",
+            [IdentityNexusStrings.User.ConfirmPassword] = "パスワードの確認",
+            [IdentityNexusStrings.User.NoRoles] = "ロールはまだありません。ロール ページで作成してから戻ってください。",
+            [IdentityNexusStrings.User.LockoutEnabled] = "ロックアウトを有効にする",
+            [IdentityNexusStrings.User.LockedOutNow] = "現在ロック中",
+            [IdentityNexusStrings.User.UntilUtc] = "期限 (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "アカウントをロックしたままにするには、時刻を空のままにします。",
+            [IdentityNexusStrings.User.TwoFactor] = "2 要素認証",
+            [IdentityNexusStrings.User.FailedAttempt] = "サインインの失敗が {0} 回あります。ロックアウトを解除すると回数がリセットされます。",
+            [IdentityNexusStrings.User.FailedAttempts] = "サインインの失敗が {0} 回あります。ロックアウトを解除すると回数がリセットされます。",
+            [IdentityNexusStrings.User.NoClaims] = "このアカウントにクレームはありません。",
+            [IdentityNexusStrings.User.NewPassword] = "新しいパスワード",
+            [IdentityNexusStrings.User.SetPassword] = "パスワードを設定",
+            [IdentityNexusStrings.User.ExternalLogins] = "外部ログイン",
+            [IdentityNexusStrings.User.NoLogins] = "リンクされていません。",
+            [IdentityNexusStrings.User.RemoveLogin] = "ログインを削除",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "認証アプリをリセット",
+            [IdentityNexusStrings.User.Delete] = "ユーザーを削除",
+            [IdentityNexusStrings.User.ClaimRequired] = "クレームの種類と値を入力してください。",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "そのクレームはアカウントに既にあります。",
+            [IdentityNexusStrings.User.PasswordMismatch] = "パスワードが一致しません。",
+            [IdentityNexusStrings.User.PasswordUpdated] = "パスワードを更新しました。",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "ログインを削除",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "このアカウントから {0} のログインを削除しますか?",
+            [IdentityNexusStrings.User.Remove] = "削除",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "認証アプリをリセット",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "2 要素認証をオフにし、認証アプリのキーを消去します。",
+            [IdentityNexusStrings.User.Reset] = "リセット",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "認証アプリをリセットしました。",
+            [IdentityNexusStrings.User.DeleteTitle] = "ユーザーを削除",
+            [IdentityNexusStrings.User.DeleteBody] = "{0} を削除しますか? この操作は元に戻せません。",
+
+            [IdentityNexusStrings.Role.New] = "新しいロール",
+            [IdentityNexusStrings.Role.Details] = "詳細",
+            [IdentityNexusStrings.Role.NoClaims] = "このロールにクレームはありません。",
+            [IdentityNexusStrings.Role.ClaimRequired] = "クレームの種類と値を入力してください。",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "そのクレームはロールに既にあります。",
+            [IdentityNexusStrings.Role.DeleteTitle] = "ロールを削除",
+            [IdentityNexusStrings.Role.DeleteBody] = "{0} を削除しますか? ユーザーのアカウントは残りますが、このロールは失われます。",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "そのユーザーはもう存在しません。",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "ユーザー名が必要です。",
+            [IdentityNexusStrings.Errors.EmailRequired] = "メール アドレスが必要です。",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "パスワードが必要です。",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "ユーザー名とメール アドレスが必要です。",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "ユーザーは作成されましたが、その後の変更に失敗しました。{0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "ユーザーは作成されましたが、読み込めませんでした。",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "サインイン中のアカウントはロックできません。",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "サインイン中のアカウントは削除できません。",
+            [IdentityNexusStrings.Errors.CheckUser] = "ユーザーを確認して、もう一度お試しください。",
+            [IdentityNexusStrings.Errors.RolesMissing] = "1 つ以上のロールが存在しません。",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "そのロールはもう存在しません。",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "ロール名が必要です。",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "ロール名は 256 文字までに制限されています。",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "ロールは保存されましたが、読み込めませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "概要を読み込めませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "ユーザーを検索できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "ユーザーを読み込めませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "ユーザーを作成できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "ユーザーを更新できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "パスワードを設定できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "外部ログインを削除できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "認証アプリをリセットできませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "ユーザーを削除できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "ロールを一覧表示できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "ロールを読み込めませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "ロールを保存できませんでした。",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "ロールを削除できませんでした。",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: 保存できませんでした。",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "そのレコードはもう存在しません。",
+            [IdentityNexusStrings.Errors.Forbidden] = "その操作は許可されていません。",
+            [IdentityNexusStrings.Errors.Conflict] = "既に存在するものと競合します。",
+            [IdentityNexusStrings.Errors.Invalid] = "指定された値の一部が無効でした。",
+            [IdentityNexusStrings.Errors.Generic] = "問題が発生しました。もう一度お試しください。",
+        };
+
+        return text;
+    }
+}

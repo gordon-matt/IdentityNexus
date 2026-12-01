@@ -1,0 +1,167 @@
+namespace IdentityNexus.Services.Localization;
+
+/// <summary>Polish text shipped with IdentityNexus.</summary>
+[LocalizePack]
+public sealed class LanguagePackPl : ILanguagePack
+{
+    /// <summary>The Polish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "pl";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build()
+    {
+        var text = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [IdentityNexusStrings.Nav.Identity] = "Tożsamość",
+            [IdentityNexusStrings.Nav.Overview] = "Przegląd",
+            [IdentityNexusStrings.Nav.Users] = "Użytkownicy",
+            [IdentityNexusStrings.Nav.Roles] = "Role",
+
+            [IdentityNexusStrings.Shell.Loading] = "Ładowanie",
+            [IdentityNexusStrings.Shell.CouldNotLoad] = "Nie można załadować interfejsu zarządzania. Sprawdź, czy host udostępnia statyczne zasoby internetowe.",
+            [IdentityNexusStrings.Shell.BackToSite] = "Wróć do witryny",
+            [IdentityNexusStrings.Shell.SignOut] = "Wyloguj się",
+            [IdentityNexusStrings.Shell.PageMissingTitle] = "Tej strony tu nie ma",
+            [IdentityNexusStrings.Shell.PageMissingBody] = "Łącze nie pasuje do żadnej strony w IdentityNexus.",
+            [IdentityNexusStrings.Shell.BackToOverview] = "Wróć do przeglądu",
+
+            [IdentityNexusStrings.Common.Close] = "Zamknij",
+            [IdentityNexusStrings.Common.Cancel] = "Anuluj",
+            [IdentityNexusStrings.Common.Create] = "Utwórz",
+            [IdentityNexusStrings.Common.Save] = "Zapisz",
+            [IdentityNexusStrings.Common.Delete] = "Usuń",
+            [IdentityNexusStrings.Common.Name] = "Nazwa",
+            [IdentityNexusStrings.Common.Claims] = "Oświadczenia",
+            [IdentityNexusStrings.Common.Type] = "Typ",
+            [IdentityNexusStrings.Common.Value] = "Wartość",
+            [IdentityNexusStrings.Common.ChooseType] = "Wybierz typ",
+            [IdentityNexusStrings.Common.Custom] = "Niestandardowy",
+            [IdentityNexusStrings.Common.CustomType] = "Typ niestandardowy",
+            [IdentityNexusStrings.Common.AddClaim] = "Dodaj oświadczenie",
+            [IdentityNexusStrings.Common.RemoveClaim] = "Usuń oświadczenie",
+            [IdentityNexusStrings.Common.PreviousPage] = "Poprzednia strona",
+            [IdentityNexusStrings.Common.NextPage] = "Następna strona",
+            [IdentityNexusStrings.Common.Page] = "Strona {0} z {1}",
+
+            [IdentityNexusStrings.Overview.Intro] = "Konta i role w magazynie Identity tej aplikacji.",
+            [IdentityNexusStrings.Overview.Loading] = "Ładowanie…",
+            [IdentityNexusStrings.Overview.LockedOut] = "Zablokowane",
+            [IdentityNexusStrings.Overview.EmailUnconfirmed] = "E-mail niepotwierdzony",
+
+            [IdentityNexusStrings.Users.AccountCount] = "{0} konto",
+            [IdentityNexusStrings.Users.AccountsCount] = "{0} kont",
+            [IdentityNexusStrings.Users.New] = "Nowy użytkownik",
+            [IdentityNexusStrings.Users.Search] = "Szukaj nazwy, adresu e-mail lub telefonu",
+            [IdentityNexusStrings.Users.AllRoles] = "Wszystkie role",
+            [IdentityNexusStrings.Users.LockedOut] = "Zablokowane",
+            [IdentityNexusStrings.Users.Unconfirmed] = "Niepotwierdzone",
+            [IdentityNexusStrings.Users.NoneTitle] = "Brak pasujących użytkowników",
+            [IdentityNexusStrings.Users.NoneBody] = "Spróbuj innego wyszukiwania albo utwórz pierwsze konto.",
+            [IdentityNexusStrings.Users.ColumnUser] = "Użytkownik",
+            [IdentityNexusStrings.Users.ColumnRoles] = "Role",
+            [IdentityNexusStrings.Users.ColumnStatus] = "Stan",
+            [IdentityNexusStrings.Users.Locked] = "Zablokowane",
+            [IdentityNexusStrings.Users.Active] = "Aktywne",
+
+            [IdentityNexusStrings.Roles.RoleCount] = "{0} rola",
+            [IdentityNexusStrings.Roles.RolesCount] = "{0} ról",
+            [IdentityNexusStrings.Roles.New] = "Nowa rola",
+            [IdentityNexusStrings.Roles.NoneTitle] = "Nie ma jeszcze ról",
+            [IdentityNexusStrings.Roles.NoneBody] = "Utwórz rolę, a następnie przypisz ją na karcie Dostęp użytkownika.",
+            [IdentityNexusStrings.Roles.ColumnRole] = "Rola",
+            [IdentityNexusStrings.Roles.ColumnClaims] = "Oświadczenia",
+
+            [IdentityNexusStrings.User.New] = "Nowy użytkownik",
+            [IdentityNexusStrings.User.Untitled] = "Użytkownik",
+            [IdentityNexusStrings.User.Profile] = "Profil",
+            [IdentityNexusStrings.User.Access] = "Dostęp",
+            [IdentityNexusStrings.User.Security] = "Zabezpieczenia",
+            [IdentityNexusStrings.User.UserName] = "Nazwa użytkownika",
+            [IdentityNexusStrings.User.Email] = "E-mail",
+            [IdentityNexusStrings.User.EmailConfirmed] = "E-mail potwierdzony",
+            [IdentityNexusStrings.User.Phone] = "Telefon",
+            [IdentityNexusStrings.User.PhoneConfirmed] = "Telefon potwierdzony",
+            [IdentityNexusStrings.User.Password] = "Hasło",
+            [IdentityNexusStrings.User.ConfirmPassword] = "Potwierdź hasło",
+            [IdentityNexusStrings.User.NoRoles] = "Nie ma jeszcze ról. Utwórz rolę na stronie Role, a następnie wróć.",
+            [IdentityNexusStrings.User.LockoutEnabled] = "Blokada włączona",
+            [IdentityNexusStrings.User.LockedOutNow] = "Obecnie zablokowane",
+            [IdentityNexusStrings.User.UntilUtc] = "Do (UTC)",
+            [IdentityNexusStrings.User.LockoutBlank] = "Pozostaw godzinę pustą, aby konto pozostało zablokowane.",
+            [IdentityNexusStrings.User.TwoFactor] = "Uwierzytelnianie dwuskładnikowe",
+            [IdentityNexusStrings.User.FailedAttempt] = "{0} nieudana próba logowania. Zdjęcie blokady zeruje licznik.",
+            [IdentityNexusStrings.User.FailedAttempts] = "{0} nieudane próby logowania. Zdjęcie blokady zeruje licznik.",
+            [IdentityNexusStrings.User.NoClaims] = "Brak oświadczeń na tym koncie.",
+            [IdentityNexusStrings.User.NewPassword] = "Nowe hasło",
+            [IdentityNexusStrings.User.SetPassword] = "Ustaw hasło",
+            [IdentityNexusStrings.User.ExternalLogins] = "Logowania zewnętrzne",
+            [IdentityNexusStrings.User.NoLogins] = "Brak powiązanych.",
+            [IdentityNexusStrings.User.RemoveLogin] = "Usuń logowanie",
+            [IdentityNexusStrings.User.ResetAuthenticator] = "Resetuj wystawcę uwierzytelnienia",
+            [IdentityNexusStrings.User.Delete] = "Usuń użytkownika",
+            [IdentityNexusStrings.User.ClaimRequired] = "Podaj typ oświadczenia i wartość.",
+            [IdentityNexusStrings.User.ClaimDuplicate] = "To oświadczenie jest już na koncie.",
+            [IdentityNexusStrings.User.PasswordMismatch] = "Hasła nie są zgodne.",
+            [IdentityNexusStrings.User.PasswordUpdated] = "Hasło zostało zaktualizowane.",
+            [IdentityNexusStrings.User.RemoveLoginTitle] = "Usuń logowanie",
+            [IdentityNexusStrings.User.RemoveLoginBody] = "Usunąć logowanie {0} z tego konta?",
+            [IdentityNexusStrings.User.Remove] = "Usuń",
+            [IdentityNexusStrings.User.ResetAuthenticatorTitle] = "Resetuj wystawcę uwierzytelnienia",
+            [IdentityNexusStrings.User.ResetAuthenticatorBody] = "Spowoduje to wyłączenie uwierzytelniania dwuskładnikowego i wyczyszczenie klucza wystawcy.",
+            [IdentityNexusStrings.User.Reset] = "Resetuj",
+            [IdentityNexusStrings.User.AuthenticatorReset] = "Wystawca uwierzytelnienia został zresetowany.",
+            [IdentityNexusStrings.User.DeleteTitle] = "Usuń użytkownika",
+            [IdentityNexusStrings.User.DeleteBody] = "Usunąć {0}? Tej operacji nie można cofnąć.",
+
+            [IdentityNexusStrings.Role.New] = "Nowa rola",
+            [IdentityNexusStrings.Role.Details] = "Szczegóły",
+            [IdentityNexusStrings.Role.NoClaims] = "Brak oświadczeń na tej roli.",
+            [IdentityNexusStrings.Role.ClaimRequired] = "Podaj typ oświadczenia i wartość.",
+            [IdentityNexusStrings.Role.ClaimDuplicate] = "To oświadczenie jest już na roli.",
+            [IdentityNexusStrings.Role.DeleteTitle] = "Usuń rolę",
+            [IdentityNexusStrings.Role.DeleteBody] = "Usunąć {0}? Użytkownicy zachowają konta, ale stracą tę rolę.",
+
+            [IdentityNexusStrings.Errors.UserNotFound] = "Ten użytkownik już nie istnieje.",
+            [IdentityNexusStrings.Errors.UserNameRequired] = "Nazwa użytkownika jest wymagana.",
+            [IdentityNexusStrings.Errors.EmailRequired] = "Adres e-mail jest wymagany.",
+            [IdentityNexusStrings.Errors.PasswordRequired] = "Hasło jest wymagane.",
+            [IdentityNexusStrings.Errors.UserNameAndEmailRequired] = "Nazwa użytkownika i adres e-mail są wymagane.",
+            [IdentityNexusStrings.Errors.UserCreatedFollowUpFailed] = "Użytkownik został utworzony, ale kolejna zmiana nie powiodła się. {0}",
+            [IdentityNexusStrings.Errors.UserCreatedNotLoaded] = "Użytkownik został utworzony, ale nie można go załadować.",
+            [IdentityNexusStrings.Errors.CannotLockSelf] = "Nie możesz zablokować konta, na którym jesteś zalogowany.",
+            [IdentityNexusStrings.Errors.CannotDeleteSelf] = "Nie możesz usunąć konta, na którym jesteś zalogowany.",
+            [IdentityNexusStrings.Errors.CheckUser] = "Sprawdź użytkownika i spróbuj ponownie.",
+            [IdentityNexusStrings.Errors.RolesMissing] = "Co najmniej jedna rola nie istnieje.",
+            [IdentityNexusStrings.Errors.RoleNotFound] = "Ta rola już nie istnieje.",
+            [IdentityNexusStrings.Errors.RoleNameRequired] = "Nazwa roli jest wymagana.",
+            [IdentityNexusStrings.Errors.RoleNameTooLong] = "Nazwy ról mogą mieć co najwyżej 256 znaków.",
+            [IdentityNexusStrings.Errors.RoleSavedNotLoaded] = "Rola została zapisana, ale nie można jej załadować.",
+            [IdentityNexusStrings.Errors.CouldNotLoadOverview] = "Nie można załadować przeglądu.",
+            [IdentityNexusStrings.Errors.CouldNotSearchUsers] = "Nie można wyszukać użytkowników.",
+            [IdentityNexusStrings.Errors.CouldNotLoadUser] = "Nie można załadować użytkownika.",
+            [IdentityNexusStrings.Errors.CouldNotCreateUser] = "Nie można utworzyć użytkownika.",
+            [IdentityNexusStrings.Errors.CouldNotUpdateUser] = "Nie można zaktualizować użytkownika.",
+            [IdentityNexusStrings.Errors.CouldNotSetPassword] = "Nie można ustawić hasła.",
+            [IdentityNexusStrings.Errors.CouldNotRemoveLogin] = "Nie można usunąć logowania zewnętrznego.",
+            [IdentityNexusStrings.Errors.CouldNotResetAuthenticator] = "Nie można zresetować wystawcy uwierzytelnienia.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteUser] = "Nie można usunąć użytkownika.",
+            [IdentityNexusStrings.Errors.CouldNotListRoles] = "Nie można wyświetlić ról.",
+            [IdentityNexusStrings.Errors.CouldNotLoadRole] = "Nie można załadować roli.",
+            [IdentityNexusStrings.Errors.CouldNotSaveRole] = "Nie można zapisać roli.",
+            [IdentityNexusStrings.Errors.CouldNotDeleteRole] = "Nie można usunąć roli.",
+            [IdentityNexusStrings.Errors.SectionSaveFailed] = "{0}: nie można zapisać.",
+            [IdentityNexusStrings.Errors.RecordNotFound] = "Ten rekord już nie istnieje.",
+            [IdentityNexusStrings.Errors.Forbidden] = "Nie masz uprawnień, aby to zrobić.",
+            [IdentityNexusStrings.Errors.Conflict] = "To koliduje z czymś, co już istnieje.",
+            [IdentityNexusStrings.Errors.Invalid] = "Niektóre podane wartości były nieprawidłowe.",
+            [IdentityNexusStrings.Errors.Generic] = "Coś poszło nie tak. Spróbuj ponownie.",
+        };
+
+        return text;
+    }
+}
