@@ -1,7 +1,7 @@
 <Project>
 
 	<PropertyGroup>
-		<Version>1.2.3</Version>
+		<Version>1.2.4</Version>
 	</PropertyGroup>
 
 	<!-- Missing XML documentation on the public API is a build error. Tests, demos, samples, and templates are exempt. -->
