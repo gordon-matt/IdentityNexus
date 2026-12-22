@@ -87,7 +87,8 @@ even though it is mounted at `/identity` rather than `/Admin`. Leave `Area` unse
 public theme. Call `UseAuthentication` and `UseAuthorization` before `MapIdentityNexus`.
 A host with no `.razor` files of its own still receives `blazor.web.js` when IdentityNexus is
 installed as a package. A project reference should import `build/IdentityNexus.props`, which the
-demo does.
+demo does. The UI sets `<base href>` to the mount path, so `MapIdentityNexus` also serves the
+host `_framework` files, including Development JS initializers, under that path.
 
 ## Extending the editors
 

@@ -2,7 +2,6 @@ using Heroicsoft.NetForge.Components;
 using Heroicsoft.NetForge.WebAssets;
 using IdentityNexus.Components;
 using Localize.Components;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 
 namespace IdentityNexus;
@@ -20,7 +19,8 @@ public static class EndpointRouteBuilderExtensions
         /// <returns>The route group at the mount path. Antiforgery is disabled for the Blazor endpoints in that group.</returns>
         /// <remarks>
         /// The assembly's embedded files and the NetForge assets are mapped on the host, not only inside the group.
-        /// <c>_framework/blazor.web.js</c> is served from the host web root. When that file is missing, the request
+        /// Framework files are served from the host web root under the mount path, because the UI's
+        /// <c>&lt;base href&gt;</c> makes Blazor request them there. When <c>blazor.web.js</c> is missing, the request
         /// ends with a problem response whose status is 404.
         /// </remarks>
         public RouteGroupBuilder MapIdentityNexus()
@@ -37,7 +37,7 @@ public static class EndpointRouteBuilderExtensions
             endpoints.MapNetForgeAssets();
 
             var group = endpoints.MapGroup(options.BasePath);
-            group.MapGet("_framework/blazor.web.js", ServeBlazorScript).ExcludeFromDescription();
+            group.MapBlazorFrameworkFiles();
 
             group.MapRazorComponents<IdentityNexusApp>()
                 .AddInteractiveServerRenderMode()
@@ -45,20 +45,5 @@ public static class EndpointRouteBuilderExtensions
 
             return group;
         }
-    }
-
-    private static IResult ServeBlazorScript(IWebHostEnvironment environment)
-    {
-        var file = environment.WebRootFileProvider.GetFileInfo("_framework/blazor.web.js");
-
-        return !file.Exists
-            ? Results.Problem(
-                "blazor.web.js was not found in the web root. IdentityNexus needs the host to be built with " +
-                "the ASP.NET Core Web SDK, and static web assets to be enabled outside Development " +
-                "(they are copied into wwwroot on publish).",
-                statusCode: StatusCodes.Status404NotFound)
-            : file.PhysicalPath is { } physicalPath
-            ? Results.File(physicalPath, "text/javascript")
-            : Results.Stream(file.CreateReadStream(), "text/javascript", lastModified: file.LastModified);
     }
 }
