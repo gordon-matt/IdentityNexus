@@ -2,6 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 string provider = builder.Configuration["Database:Provider"] ?? "Sqlite";
 string? connectionString = builder.Configuration.GetConnectionString("IdentityNexus");
+MySqlServerVersions.ApplyConfigured(builder.Configuration[MySqlServerVersions.ConfigurationKey]);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -27,7 +28,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             break;
 
         case "MySql":
-            options.UseMySQL(RequiredConnection(provider, connectionString));
+            options.UseMySql(
+                RequiredConnection(provider, connectionString),
+                MySqlServerVersions.Resolve(builder.Configuration[MySqlServerVersions.ConfigurationKey]));
             break;
 
         default:

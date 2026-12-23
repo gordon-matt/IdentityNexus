@@ -183,6 +183,9 @@ Observers run after the change is saved. One that throws is logged, and the chan
 `IdentityNexus.Demo` is a small host that signs in with a cookie and serves the UI. Set
 `Database:Provider` to `Sqlite`, `SqlServer`, `Npgsql` or `MySql`, and set
 `ConnectionStrings:IdentityNexus` for anything other than the default SQLite file.
+For MySQL or MariaDB, `Database:ServerVersion` is optional. Leave it blank for the latest
+supported MySQL version. Use `mariadb` for the latest supported MariaDB version, or a value
+such as `8.4.3-mysql` or `10.11.6-mariadb` to pin the server.
 
 The seeded account is `admin@example.com` / `Password1!`.
 

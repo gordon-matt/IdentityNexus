@@ -19,7 +19,7 @@
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
-		<PackageReference Include="MySql.EntityFrameworkCore" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
 	</ItemGroup>
 
@@ -27,4 +27,7 @@
 	  <Folder Include="wwwroot\" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<ProjectReference Include="..\..\Heroicsoft.NetForge\Heroicsoft.NetForge.Data.MySql\Heroicsoft.NetForge.Data.MySql.csproj" />
+	</ItemGroup>
 </Project>
